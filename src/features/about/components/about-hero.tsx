@@ -1,0 +1,86 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, Sparkles } from "lucide-react";
+import aboutHeroBgImg from "@/assets/about/about-hero-bg.png";
+import { ROUTES } from "@/routes";
+
+export function AboutHero() {
+  return (
+    <section className="relative overflow-hidden border-b border-forest/40 bg-charcoal text-cream">
+      <Image
+        src={aboutHeroBgImg}
+        alt=""
+        fill
+        priority
+        placeholder="blur"
+        sizes="100vw"
+        className="pointer-events-none object-cover opacity-70"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/15 to-charcoal/70"
+        aria-hidden
+      />
+
+      <div className="container-sabq relative flex flex-col justify-between gap-16 py-16 md:min-h-150 md:py-24">
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="type-display-xl text-cream">
+              لا نبدأ بالبرمجة؛
+              <br />
+              نبدأ بفهم
+              <br />
+              <span className="text-lime">عملك.</span>
+            </h1>
+          </div>
+
+          <div className="space-y-6 lg:col-span-5">
+            <p className="max-w-xl text-lg leading-7.5 text-cream/90">
+              سَبْق شركة للحلول الرقمية وتطوير البرمجيات. نصمم ونطوّر حلولًا مخصصة وبرامج جاهزة
+              بالاشتراك تساعد الشركات والمشروعات على تنظيم عملياتها، وتسهيل إدارة أعمالها، وتقديم
+              تجربة أفضل لعملائها.
+            </p>
+            <span className="block h-0.5 w-10 rounded-full bg-lime" aria-hidden />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-cream/25 bg-charcoal/60 px-4 py-1.5 text-xs font-medium tracking-[0.4px] text-cream">
+              <span className="h-2 w-2 rounded-full bg-lime" aria-hidden />
+              <span>عن سَبْق · من نحن</span>
+            </span>
+          </div>
+
+          <div className="grid w-full gap-4 sm:grid-cols-2 md:max-w-119">
+            <Link
+              href="#what-we-do"
+              className="group flex min-h-42.5 flex-col justify-between rounded-xl bg-lime p-6 text-deep shadow-soft transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-lg font-medium leading-7">ماذا نبني؟</span>
+                <ArrowLeft
+                  className="size-4 transition-transform duration-150 group-hover:-translate-x-1"
+                  aria-hidden
+                />
+              </div>
+              <p className="text-sm leading-5.5 text-deep/90">حلول رقمية تسبق السوق بخطوة.</p>
+            </Link>
+
+            <div className="flex min-h-42.5 flex-col justify-between rounded-xl border border-mist bg-surface-elevated p-6 text-deep shadow-soft dark:bg-cream">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-medium tracking-[0.4px] text-forest">منهجية البناء</p>
+                <Sparkles className="size-4 text-forest" aria-hidden />
+              </div>
+              <p className="type-display-lg text-deep">١ → ٣</p>
+              <p className="text-sm leading-5.5 text-forest">فهم · هندسة · أسبقية</p>
+            </div>
+          </div>
+        </div>
+
+        <Link href={ROUTES.services} className="sr-only">
+          استكشف خدمات سَبْق
+        </Link>
+      </div>
+    </section>
+  );
+}

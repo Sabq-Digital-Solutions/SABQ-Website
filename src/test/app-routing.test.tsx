@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 
-import { PageHero } from "@/components/site/PageHero";
+import { PageHero } from "@/shared/components/page-hero";
 
 describe("PageHero", () => {
   it("renders a semantic page heading and its description", () => {

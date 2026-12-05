@@ -2,15 +2,21 @@
 
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { ArrowLeft } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { Send } from "lucide-react";
+import { Button } from "@/shared/ui/button";
 import { services } from "@/content/site";
+import { cn } from "@/shared/lib/utils";
 
-const field =
-  "w-full border border-input bg-card px-5 py-4 text-base text-sabq placeholder:text-muted-foreground/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-sage/40";
+const serviceOptions = [
+  ...services.map((s) => s.title),
+  "لست متأكدًا بعد",
+];
+
+const fieldClass =
+  "w-full rounded-[10px] border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-ring dark:bg-surface-elevated";
 
 export function ContactForm() {
+  const [selectedService, setSelectedService] = useState(serviceOptions[0] ?? "");
   const [sending, setSending] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -21,77 +27,124 @@ export function ContactForm() {
     window.setTimeout(() => {
       setSending(false);
       form.reset();
-      toast.success("شكرًا لتواصلك مع سبق", { description: "هنرجع لك في أقرب وقت." });
+      toast.success("شكرًا لتواصلك مع سَبْق", {
+        description: "تم استلام تفاصيل مشروعك وسنتواصل معك في أقرب وقت.",
+      });
     }, 700);
   }
 
   return (
     <form
+      id="consultation-form"
       onSubmit={onSubmit}
       aria-busy={sending}
-      className="rounded-lg bg-card p-8 shadow-soft md:p-12 lg:col-span-7"
+      className="scroll-mt-24 rounded-xl border border-border bg-card p-7 shadow-soft md:p-10 lg:col-span-7"
     >
-      <p className="eyebrow text-forest">Start a project</p>
-      <h2 className="heading-display mt-4 text-3xl text-sabq md:text-4xl">ابدأ مشروعك</h2>
-      <div className="mt-10 grid gap-5 sm:grid-cols-2">
+      <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
+        ملخص الاستشارة
+      </p>
+      <h2 className="type-headline-md mt-2 text-foreground">أرسل تفاصيل مشروعك</h2>
+      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        املأ البيانات التالية لنراجع طلبك ونرتب محادثة واضحة حول احتياجاتك والخطوة المناسبة.
+      </p>
+
+      <div className="mt-8 space-y-6">
+        <div>
+          <p className="mb-3 text-sm font-medium text-foreground">نوع الخدمة المطلوبة *</p>
+          <input type="hidden" name="service" value={selectedService} />
+          <div className="flex flex-wrap gap-2">
+            {serviceOptions.map((option) => {
+              const active = selectedService === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedService(option)}
+                  className={cn(
+                    "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                    active
+                      ? "border-sabq bg-sabq text-white dark:border-primary dark:bg-primary dark:text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:border-outline dark:bg-surface-elevated",
+                  )}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block">
+            <span className="mb-2 block text-sm font-medium text-foreground">الاسم *</span>
+            <input name="name" autoComplete="name" required className={fieldClass} placeholder="مثال: طارق المنصور" />
+          </label>
+          <label className="block">
+            <span className="mb-2 block text-sm font-medium text-foreground">اسم الشركة أو المشروع *</span>
+            <input
+              name="company"
+              autoComplete="organization"
+              required
+              className={fieldClass}
+              placeholder="مثال: أكاديمية الأفق / مشروع خاص"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-2 block text-sm font-medium text-foreground">البريد الإلكتروني *</span>
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              className={fieldClass}
+              placeholder="name@company.com"
+              dir="ltr"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-2 block text-sm font-medium text-foreground">رقم الهاتف *</span>
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              className={fieldClass}
+              placeholder="+20 100 000 0000"
+              dir="ltr"
+            />
+          </label>
+        </div>
+
         <label className="block">
-          <span className="mb-2 block text-sm font-bold text-sabq">الاسم</span>
-          <input name="name" autoComplete="name" required className={field} placeholder="اسمك بالكامل" />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-bold text-sabq">الشركة / المشروع</span>
-          <input name="company" autoComplete="organization" className={field} placeholder="اسم نشاطك" />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-bold text-sabq">البريد الإلكتروني</span>
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            className={field}
-            placeholder="name@company.com"
-            dir="ltr"
-          />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-bold text-sabq">رقم الهاتف</span>
-          <input
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            className={field}
-            placeholder="+20 / +966"
-            dir="ltr"
-          />
-        </label>
-        <label className="block sm:col-span-2">
-          <span className="mb-2 block text-sm font-bold text-sabq">الخدمة المطلوبة</span>
-          <select name="service" className={field} defaultValue="">
-            <option value="" disabled>
-              اختر الخدمة
-            </option>
-            {services.map((service) => (
-              <option key={service.title}>{service.title}</option>
-            ))}
-            <option>لست متأكدًا بعد</option>
+          <span className="mb-2 block text-sm font-medium text-foreground">الميزانية المتوقعة (اختياري)</span>
+          <select name="budget" className={fieldClass} defaultValue="undecided">
+            <option value="undecided">لم نحدد بعد — نود مناقشتها معكم</option>
+            <option value="starter">ميزانية مبدئية (منتج جاهز / باقة اشتراك)</option>
+            <option value="mid">متوسطة (تخصيص أو نظام متكامل)</option>
+            <option value="enterprise">مؤسسية (تطوير مخصص متكامل)</option>
           </select>
         </label>
-        <label className="block sm:col-span-2">
-          <span className="mb-2 block text-sm font-bold text-sabq">احكِ لنا عن مشروعك</span>
+
+        <label className="block">
+          <span className="mb-2 block text-sm font-medium text-foreground">وصف المشروع *</span>
           <textarea
             name="message"
             required
-            rows={5}
-            className={field}
-            placeholder="إيه طبيعة عملك؟ وإيه التحدي اللي عايز تحله؟"
+            rows={4}
+            className={fieldClass}
+            placeholder="اشرح باختصار فكرة المشروع، أو التحدي التشغيلي الذي ترغب في حله، ومن سيستخدم النظام..."
           />
         </label>
       </div>
-      <Button type="submit" size="xl" className="mt-8 w-full sm:w-auto" disabled={sending}>
-        {sending ? "جارٍ الإرسال..." : "أرسل طلبك"}
-        <ArrowLeft aria-hidden="true" />
-      </Button>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-muted-foreground">بيانات مشروعك تعامل بسرية تامة.</p>
+        <Button type="submit" variant="lime" size="lg" disabled={sending}>
+          <span>{sending ? "جارٍ الإرسال..." : "إرسال طلب الاستشارة"}</span>
+          <Send className="size-4" aria-hidden />
+        </Button>
+      </div>
     </form>
   );
 }

@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 
-import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { ROUTES } from "@/routes";
+import { reportLovableError } from "@/shared/lib/lovable-error-reporting";
 
 export default function Error({
   error,
@@ -32,7 +33,7 @@ export default function Error({
             حاول مرة أخرى
           </button>
           <Link
-            href="/"
+            href={ROUTES.home}
             className="inline-flex min-h-11 items-center border border-input px-6 py-3 font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             الرئيسية

@@ -2,35 +2,53 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Changa } from "next/font/google";
 
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { Toaster } from "@/components/ui/sonner";
-import { openGraphImages, siteMetadataBase } from "@/lib/seo";
+import { JsonLd } from "@/shared/components/json-ld";
+import { SiteFooter } from "@/shared/components/site-footer";
+import { SiteHeader } from "@/shared/components/site-header";
+import { Toaster } from "@/shared/ui/sonner";
+import { contactMeta } from "@/content/site";
+import { openGraphImages, siteMetadataBase, siteUrl } from "@/shared/lib/seo";
 
 import "./globals.css";
 
 const changa = Changa({
   subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
   variable: "--font-changa",
 });
 
 export const metadata: Metadata = {
-  ...(siteMetadataBase ? { metadataBase: siteMetadataBase } : {}),
+  metadataBase: siteMetadataBase,
   title: {
-    default: "سَبْق | SABQ — شركة برمجيات وحلول رقمية",
+    default: "سَبْق | SABQ — برمجة بتسبق السوق بخطوة",
     template: "%s | سَبْق SABQ",
   },
   description:
-    "سبق شريكك التقني والإبداعي: حلول برمجية مخصصة ومنتجات SaaS للشركات الناشئة والصغيرة والمتوسطة في مصر والخليج.",
+    "سَبْق شريكك التقني والإبداعي: حلول برمجية مخصصة ومنتجات جاهزة بالاشتراك للشركات الناشئة والصغيرة والمتوسطة في مصر والخليج.",
   applicationName: "SABQ",
   authors: [{ name: "SABQ" }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   keywords: [
     "تطوير البرمجيات",
+    "تطوير برمجيات مخصصة",
     "حلول رقمية",
     "منتجات SaaS",
+    "الأنظمة التعليمية",
+    "إدارة العيادات",
     "تطوير تطبيقات",
+    "سَبْق",
+    "SABQ",
     "مصر",
     "الخليج",
   ],
@@ -38,9 +56,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_EG",
     siteName: "SABQ سبق",
-    title: "سَبْق | SABQ — شركة برمجيات وحلول رقمية",
+    title: "سَبْق | SABQ — برمجة بتسبق السوق بخطوة",
     description:
-      "حلول برمجية مخصصة ومنتجات SaaS تفهم عملك، تسهّل إدارته، وتساعدك على التقدّم.",
+      "حلول برمجية مخصصة ومنتجات جاهزة بالاشتراك تفهم عملك، تسهّل إدارته، وتساعدك على التقدّم.",
     images: openGraphImages,
   },
   twitter: {
@@ -54,13 +72,45 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `try{var v=localStorage.getItem("color-scheme");if(v==="light"||v==="dark"){document.querySelector('meta[name="color-scheme"]')?.setAttribute("content",v)}}catch(e){}`;
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "سَبْق | SABQ",
+      url: siteUrl,
+      logo: `${siteUrl}/favicon.png`,
+      email: contactMeta.email,
+      telephone: contactMeta.phone,
+      areaServed: ["EG", "SA", "AE", "KW", "QA", "BH", "OM"],
+      sameAs: ["https://www.linkedin.com/company/sabq"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "سَبْق | SABQ",
+      inLanguage: "ar",
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={organizationSchema} />
+      </head>
       <body className={`${changa.variable} ${changa.className} antialiased`}>
         <a
           href="#main-content"
-          className="sr-only fixed inset-s-4 top-4 z-100 bg-cream p-4 text-sabq focus:not-sr-only"
+          className="sr-only fixed inset-s-4 top-4 z-100 rounded-[10px] bg-cream p-4 text-deep focus:not-sr-only focus:ring-2 focus:ring-lime"
         >
           تخطّي إلى المحتوى
         </a>

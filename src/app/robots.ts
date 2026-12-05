@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { siteMetadataBase } from "@/lib/seo";
+import { siteMetadataBase } from "@/shared/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,30 +1,35 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block. Never @import a remote URL; fonts load via <link> in __root.tsx.
+ * - Keep every @import in this top block. Never @import a remote URL; fonts load via next/font.
+ * - Canonical reference: SABQ — سَبْق Design System (Arabic-first RTL editorial & architectural system).
  */
 @import "tailwindcss" source(none);
 @source "..";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-/*
- * SABQ design system
- * Brand palette: Sabq Green, Deep Green, Forest, Sage, Cream, Mist.
- * Typography: Changa for headings, body, and labels.
- * Shape: square corners everywhere (rounded-none project-wide). No animations.
- */
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(> head > meta[name="color-scheme"][content="light"])) *) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
-  --font-sans: var(--font-changa), "Segoe UI", sans-serif;
-  --font-display: var(--font-changa), "Segoe UI", sans-serif;
+  --font-sans: "Thmanyah Serif Display", var(--font-changa), "Segoe UI", sans-serif;
+  --font-display: "Thmanyah Serif Display", var(--font-changa), "Segoe UI", sans-serif;
 
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
+  /* Official Shape Tokens */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 28px;
 
+  /* Semantic Surface & Content Tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -33,6 +38,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -46,13 +52,25 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
 
-  /* Brand */
-  --color-sabq: var(--sabq);
-  --color-deep: var(--deep);
+  /* Brand & Extended Palette */
+  --color-sabq: var(--brand-green);
+  --color-deep: var(--deep-green);
   --color-forest: var(--forest);
   --color-sage: var(--sage);
   --color-cream: var(--cream);
   --color-mist: var(--mist);
+  --color-lime: var(--lime);
+  --color-lime-bright: var(--lime-bright);
+  --color-lime-soft: var(--lime-soft);
+  --color-lime-deep: var(--lime-deep);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-card: var(--elevated-dark);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-surface-dark: var(--surface-dark);
   --color-on-dark: var(--on-dark);
   --color-on-dark-muted: var(--on-dark-muted);
@@ -73,54 +91,241 @@
 }
 
 :root {
-  --radius: 0px;
+  color-scheme: light dark;
+  --radius: 10px;
 
-  --sabq: oklch(0.342 0.041 197.8); /* #1B3F40 */
-  --deep: oklch(0.286 0.036 192.4); /* #12302F */
-  --forest: oklch(0.442 0.052 197.2); /* #2C5C5D */
-  --sage: oklch(0.763 0.042 130.4); /* #A9B89C */
-  --cream: oklch(0.953 0.011 84.6); /* #F3EFE7 */
-  --mist: oklch(0.893 0.018 124); /* #D9DED1 */
+  /* Core Brand Tokens */
+  --deep-green: #12302f;
+  --brand-green: #1b3f40;
+  --forest: #2c5c5d;
+  --sage: #a9b89c;
+  --lime: #ffd60a;
+  --lime-bright: #ffe033;
+  --lime-soft: #fff6bd;
+  --lime-deep: #d4b000;
+  --cream: #f3efe7;
+  --mist: #d9ded1;
+  --charcoal: #171b1b;
+  --elevated-dark: #222928;
+  --elevated-dark-3: #303a38;
+  --dark-muted-text: #c5c9c2;
 
-  --background: var(--cream);
-  --foreground: var(--sabq);
-  --card: oklch(0.995 0.003 84.6);
-  --card-foreground: var(--sabq);
-  --popover: var(--card);
-  --popover-foreground: var(--sabq);
-  --primary: var(--sabq);
-  --primary-foreground: var(--cream);
-  --secondary: var(--sage);
-  --secondary-foreground: var(--deep);
-  --muted: var(--mist);
-  --muted-foreground: oklch(0.48 0.03 197);
-  --accent: var(--mist);
-  --accent-foreground: var(--sabq);
-  --destructive: oklch(0.577 0.2 27);
-  --destructive-foreground: var(--cream);
-  --border: oklch(0.342 0.041 197.8 / 14%);
-  --input: oklch(0.342 0.041 197.8 / 22%);
-  --ring: var(--forest);
+  /* Status Tokens */
+  --success: #2c5c5d;
+  --warning: #a66a1f;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
 
-  --surface-dark: var(--sabq);
-  --on-dark: var(--cream);
-  --on-dark-muted: var(--mist);
+  /* Motion Tokens */
+  --ease-sabq: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 150ms;
+  --duration-tab: 240ms;
+  --duration-accordion: 280ms;
+  --duration-reveal: 500ms;
 
-  --shadow-soft: 0 24px 60px -30px oklch(0.286 0.036 192.4 / 35%);
+  /* Light Mode Defaults */
+  --primary: #1b3f40;
+  --primary-foreground: #ffffff;
+  --primary-hover: #12302f;
+  --secondary: #2c5c5d;
+  --secondary-foreground: #ffffff;
+  --accent: #ffd60a;
+  --accent-foreground: #12302f;
 
-  --chart-1: var(--sabq);
-  --chart-2: var(--forest);
-  --chart-3: var(--sage);
-  --chart-4: var(--mist);
-  --chart-5: var(--deep);
-  --sidebar: var(--cream);
-  --sidebar-foreground: var(--sabq);
-  --sidebar-primary: var(--sabq);
-  --sidebar-primary-foreground: var(--cream);
-  --sidebar-accent: var(--mist);
-  --sidebar-accent-foreground: var(--sabq);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--forest);
+  --background: #f3efe7;
+  --foreground: #12302f;
+  --card: #ffffff;
+  --card-foreground: #12302f;
+  --popover: #ffffff;
+  --popover-foreground: #12302f;
+  --surface-secondary: #f3efe7;
+  --surface-elevated: #ffffff;
+  --muted: #d9ded1;
+  --muted-foreground: #2c5c5d;
+  --outline: #2c5c5d;
+  --outline-variant: #d9ded1;
+  --border: #d9ded1;
+  --input: #d9ded1;
+  --ring: #2c5c5d;
+
+  --header-bg: #f3efe7;
+  --surface-white: #ffffff;
+  --surface-cream-soft: #f3efe7;
+  --surface-subtle: #eaf0e4;
+
+  --surface-dark: #12302f;
+  --on-dark: #f3efe7;
+  --on-dark-muted: #c5c9c2;
+
+  --shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 6px -4px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+
+  --chart-1: #1b3f40;
+  --chart-2: #2c5c5d;
+  --chart-3: #ffd60a;
+  --chart-4: #a9b89c;
+  --chart-5: #12302f;
+  --sidebar: #f3efe7;
+  --sidebar-foreground: #12302f;
+  --sidebar-primary: #1b3f40;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d9ded1;
+  --sidebar-accent-foreground: #12302f;
+  --sidebar-border: #d9ded1;
+  --sidebar-ring: #2c5c5d;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Deep Emerald Dark Mode Palette derived from SABQ Light Mode Brand Tokens, paired with Lime Accent (#FFD60A) */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --primary: light-dark(#1b3f40, #ffd60a);
+    --primary-foreground: light-dark(#ffffff, #12302f);
+    --primary-hover: light-dark(#12302f, #ffe033);
+    --secondary: light-dark(#2c5c5d, #1b3f40);
+    --secondary-foreground: light-dark(#ffffff, #f3efe7);
+    --accent: light-dark(#ffd60a, #ffd60a);
+    --accent-foreground: light-dark(#12302f, #12302f);
+
+    --background: light-dark(#f3efe7, #0b1c1c);
+    --foreground: light-dark(#12302f, #f3efe7);
+    --card: light-dark(#ffffff, #12302f);
+    --card-foreground: light-dark(#12302f, #f3efe7);
+    --popover: light-dark(#ffffff, #163838);
+    --popover-foreground: light-dark(#12302f, #f3efe7);
+    --surface-secondary: light-dark(#f3efe7, #153534);
+    --surface-elevated: light-dark(#ffffff, #1b3f40);
+    --muted: light-dark(#d9ded1, #183b3a);
+    --muted-foreground: light-dark(#2c5c5d, #a9b89c);
+    --outline: light-dark(#2c5c5d, #3a7071);
+    --outline-variant: light-dark(#d9ded1, #23494a);
+    --border: light-dark(#d9ded1, #23494a);
+    --input: light-dark(#d9ded1, #23494a);
+    --ring: light-dark(#2c5c5d, #ffd60a);
+
+    --success: light-dark(#2c5c5d, #8fb8a6);
+    --warning: light-dark(#a66a1f, #f5b942);
+    --destructive: light-dark(#ba1a1a, #ffb4ab);
+    --destructive-foreground: light-dark(#ffffff, #690005);
+
+    --header-bg: light-dark(#f3efe7, #0b1c1c);
+    --surface-white: light-dark(#ffffff, #0f2626);
+    --surface-cream-soft: light-dark(#f3efe7, #12302f);
+    --surface-subtle: light-dark(#eaf0e4, #163838);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --primary: #ffd60a;
+    --primary-foreground: #12302f;
+    --primary-hover: #ffe033;
+    --secondary: #1b3f40;
+    --secondary-foreground: #f3efe7;
+    --accent: #ffd60a;
+    --accent-foreground: #12302f;
+
+    --background: #0b1c1c;
+    --foreground: #f3efe7;
+    --card: #12302f;
+    --card-foreground: #f3efe7;
+    --popover: #163838;
+    --popover-foreground: #f3efe7;
+    --surface-secondary: #153534;
+    --surface-elevated: #1b3f40;
+    --muted: #183b3a;
+    --muted-foreground: #a9b89c;
+    --outline: #3a7071;
+    --outline-variant: #23494a;
+    --border: #23494a;
+    --input: #23494a;
+    --ring: #ffd60a;
+
+    --success: #8fb8a6;
+    --warning: #f5b942;
+    --destructive: #ffb4ab;
+    --destructive-foreground: #690005;
+
+    --header-bg: #0b1c1c;
+    --surface-white: #0f2626;
+    --surface-cream-soft: #12302f;
+    --surface-subtle: #163838;
+  }
+}
+
+/* Brand Gradient Surfaces (replacing inline style hex literals) */
+@utility bg-sabq-hero {
+  background: linear-gradient(163deg, #171b1b 0%, #12302f 50%, #1b3f40 100%);
+}
+
+@utility bg-sabq-hero-vignette {
+  background: linear-gradient(
+    0deg,
+    rgba(23, 27, 27, 0.85) 0%,
+    rgba(18, 48, 47, 0.25) 50%,
+    rgba(18, 48, 47, 0.15) 100%
+  );
+}
+
+@utility bg-sabq-stage {
+  background: linear-gradient(156deg, #12302f 0%, #1b3f40 50%, #2c5c5d 100%);
+}
+
+@utility bg-sabq-decision {
+  background: linear-gradient(161deg, #12302f 0%, #1b3f40 50%, #2c5c5d 100%);
+}
+
+@utility bg-sabq-journey {
+  background: linear-gradient(169deg, #171b1b 0%, #12302f 50%, #171b1b 100%);
+}
+
+@utility bg-sabq-banner {
+  background: linear-gradient(270deg, #12302f 0%, #1b3f40 58%, rgba(44, 92, 93, 0.92) 100%);
+}
+
+@utility bg-sabq-cta {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 48, 47, 0.95) 0%,
+    rgba(18, 48, 47, 0.85) 50%,
+    rgba(44, 92, 93, 0.75) 100%
+  );
+}
+
+@utility bg-sabq-about-hero {
+  background: linear-gradient(
+    270deg,
+    rgba(23, 27, 27, 0.96) 0%,
+    rgba(18, 48, 47, 0.78) 55%,
+    rgba(23, 27, 27, 0.92) 100%
+  );
+}
+
+@utility bg-sabq-brand-split {
+  background: linear-gradient(270deg, #171b1b 0%, rgba(18, 48, 47, 0.72) 55%, #171b1b 100%);
+}
+
+@utility bg-sabq-about-cta {
+  background: linear-gradient(179deg, #12302f 0%, #1b3f40 50%, #2c5c5d 100%);
+}
+
+@utility bg-sabq-domain-health {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(255, 214, 10, 0.22), transparent 55%),
+    linear-gradient(145deg, #12302f, #1b3f40);
+}
+
+@utility bg-sabq-domain-edtech {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(169, 184, 156, 0.28), transparent 55%),
+    linear-gradient(145deg, #171b1b, #12302f);
 }
 
 /* Calligraphy texture: color it with text-* (uses currentColor). */
@@ -151,30 +356,94 @@
 }
 
 @utility eyebrow {
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 
 @utility heading-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.3;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.25px;
+}
+
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.25px;
+  @media (width >= 768px) {
+    font-size: 64px;
+    line-height: 74px;
+    letter-spacing: -0.5px;
+  }
+}
+
+@utility type-display-lg {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -0.25px;
+  @media (width >= 768px) {
+    font-size: 52px;
+    line-height: 62px;
+    letter-spacing: -0.5px;
+  }
+}
+
+@utility type-headline-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0px;
+  @media (width >= 768px) {
+    font-size: 40px;
+    line-height: 50px;
+    letter-spacing: -0.25px;
+  }
+}
+
+@utility type-headline-md {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 34px;
+  @media (width >= 768px) {
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+@utility type-headline-sm {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+  @media (width >= 768px) {
+    font-size: 24px;
+    line-height: 34px;
+  }
 }
 
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }
 
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
 @utility container-sabq {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (width >= 768px) {
-    padding-inline: 2.5rem;
-  }
+  padding-inline: 24px;
 }
 
 @layer base {
@@ -190,6 +459,12 @@
     html {
       scroll-behavior: auto;
     }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 
   body {
@@ -203,11 +478,10 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
   }
 
   ::selection {
-    background: var(--sage);
-    color: var(--deep);
+    background: var(--lime);
+    color: var(--deep-green);
   }
 }
