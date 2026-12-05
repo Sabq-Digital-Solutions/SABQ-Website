@@ -30,6 +30,7 @@ export function HeroShowcase() {
         src={calligraphyPattern}
         alt=""
         fill
+        quality={50}
         sizes="100vw"
         className="pointer-events-none object-cover opacity-3"
       />
@@ -93,7 +94,7 @@ export function HeroShowcase() {
               </div>
 
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2" role="tablist" aria-label="شرائح العرض">
+                <div className="flex items-center gap-1" role="tablist" aria-label="شرائح العرض">
                   {heroSlides.map((slide, idx) => (
                     <button
                       key={slide.id}
@@ -102,11 +103,15 @@ export function HeroShowcase() {
                       aria-selected={idx === activeIndex}
                       aria-label={slide.fullLabel}
                       onClick={() => setActiveIndex(idx)}
-                      className={cn(
-                        "h-2 cursor-pointer rounded-full transition-all duration-240 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
-                        idx === activeIndex ? "w-5 bg-lime" : "w-2 bg-cream/35 hover:bg-cream/65",
-                      )}
-                    />
+                      className="inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                    >
+                      <span
+                        className={cn(
+                          "block h-2 rounded-full transition-all duration-240 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                          idx === activeIndex ? "w-5 bg-lime" : "w-2 bg-cream/35 hover:bg-cream/65",
+                        )}
+                      />
+                    </button>
                   ))}
                 </div>
                 <p className="text-xs font-medium text-sage">

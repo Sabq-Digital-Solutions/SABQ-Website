@@ -6,7 +6,9 @@ export const siteMetadataBase = new URL(siteUrl);
 
 export const openGraphImages = [
   {
-    url: new URL("/favicon.png", siteMetadataBase).toString(),
+    url: new URL("/images/og-sabq.png", siteMetadataBase).toString(),
+    width: 600,
+    height: 600,
     alt: "سَبْق | SABQ — برمجة بتسبق السوق بخطوة",
   },
 ];

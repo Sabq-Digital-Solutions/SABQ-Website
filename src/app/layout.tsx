@@ -82,7 +82,7 @@ const organizationSchema = {
       "@id": `${siteUrl}/#organization`,
       name: "سَبْق | SABQ",
       url: siteUrl,
-      logo: `${siteUrl}/favicon.png`,
+      logo: `${siteUrl}/images/og-sabq.png`,
       email: contactMeta.email,
       telephone: contactMeta.phone,
       areaServed: ["EG", "SA", "AE", "KW", "QA", "BH", "OM"],

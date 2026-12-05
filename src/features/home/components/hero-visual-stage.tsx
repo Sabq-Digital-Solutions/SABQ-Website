@@ -43,6 +43,7 @@ export function HeroVisualStage({
           alt="استوديو سَبْق لتطوير البرمجيات والهوية الرقمية"
           fill
           priority
+          fetchPriority="high"
           placeholder="blur"
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="object-cover"

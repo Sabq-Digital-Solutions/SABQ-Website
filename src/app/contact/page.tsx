@@ -61,6 +61,7 @@ export default function ContactPage() {
           src={calligraphyPattern}
           alt=""
           fill
+          quality={50}
           sizes="100vw"
           className="pointer-events-none object-cover opacity-3"
         />

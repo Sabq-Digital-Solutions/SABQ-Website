@@ -9,6 +9,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {
+    qualities: [50, 75],
+  },
   async headers() {
     return [
       {
