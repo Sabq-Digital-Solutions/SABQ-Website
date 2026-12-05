@@ -2,6 +2,12 @@
   "name": "sabq-nextjs",
   "private": true,
   "type": "module",
+  "browserslist": [
+    "Chrome >= 100",
+    "Edge >= 100",
+    "Firefox >= 100",
+    "Safari >= 15.4"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -13,7 +13,7 @@ import "./globals.css";
 
 const changa = Changa({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "700"],
   display: "swap",
   variable: "--font-changa",
 });
