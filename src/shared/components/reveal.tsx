@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useRef, type ReactNode, type CSSProperties, type ElementRef } from "react";
 import { cn } from "@/shared/lib/utils";
 
 type RevealVariant = "fade-up" | "fade-in" | "fade-scale";
@@ -17,26 +17,23 @@ const visibleClass: Record<RevealVariant, string> = {
   "fade-scale": "reveal-scale-visible",
 };
 
-export function Reveal({
-  children,
-  className,
-  as: Tag = "div",
-  variant = "fade-up",
-  delay = 0,
-}: {
+type Tag = "div" | "li" | "section" | "article" | "header" | "p" | "span";
+
+type RevealProps = {
   children: ReactNode;
   className?: string;
-  as?: "div" | "li" | "section" | "article" | "header" | "p" | "span";
+  as?: Tag;
   variant?: RevealVariant;
   delay?: number;
-}) {
-  const ref = useRef<HTMLElement | null>(null);
+  id?: string;
+};
+
+export function Reveal({ children, className, as = "div", variant = "fade-up", delay = 0, id }: RevealProps) {
+  const ref = useRef<ElementRef<typeof as>>(null);
 
   useEffect(() => {
-    const el = ref.current;
+    const el = ref.current as HTMLElement | null;
     if (!el) return;
-
-    // Respect prefers-reduced-motion — skip observer, stay visible
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
@@ -49,17 +46,18 @@ export function Reveal({
       },
       { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
     );
-
     observer.observe(el);
     return () => observer.disconnect();
   }, [variant]);
 
   const style: CSSProperties = delay > 0 ? { animationDelay: `${delay}ms` } : {};
+  const Tag = as;
 
   return (
-    // @ts-expect-error — dynamic tag with ref
     <Tag
-      ref={ref}
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
+      id={id}
       style={style}
       className={cn(hiddenClass[variant], className)}
     >
