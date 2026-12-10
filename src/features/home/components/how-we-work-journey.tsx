@@ -3,6 +3,7 @@
 import { useId, useState, type KeyboardEvent } from "react";
 import { howWeWorkStages } from "@/content/site";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 export function HowWeWorkJourney() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,10 +29,10 @@ export function HowWeWorkJourney() {
   return (
     <section id="how-we-work" className="bg-sabq-journey scroll-mt-20 py-16 text-cream md:py-24">
       <div className="container-sabq">
-        <div>
+        <Reveal variant="fade-in">
           <p className="text-xs font-medium tracking-[0.4px] text-lime">٥ / كيف نعمل</p>
           <h2 className="type-headline-lg mt-2 text-cream">رحلة واضحة من أول مكالمة لبعد التسليم</h2>
-        </div>
+        </Reveal>
 
         <div className="relative mt-12">
           <div
@@ -63,9 +64,7 @@ export function HowWeWorkJourney() {
                       : "border-sage/30 bg-deep text-cream hover:border-lime/60",
                   )}
                 >
-                  <span
-                    className={cn("text-xs font-medium", selected ? "text-deep" : "text-lime")}
-                  >
+                  <span className={cn("text-xs font-medium", selected ? "text-deep" : "text-lime")}>
                     {stage.num}
                   </span>
                   <span className="mt-1 text-sm font-medium leading-5">{stage.label}</span>
@@ -75,25 +74,24 @@ export function HowWeWorkJourney() {
           </div>
         </div>
 
-        <div
-          id={`${baseId}-stage-panel`}
-          role="tabpanel"
-          aria-labelledby={`${baseId}-stage-${activeIndex}`}
-          tabIndex={0}
-          className="mt-8 flex flex-col justify-between gap-6 rounded-lg border border-lime/30 bg-deep p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:flex-row sm:items-center sm:p-8"
-        >
-          <div className="max-w-xl">
-            <p className="text-xs font-medium tracking-[0.4px] text-lime">
-              {current.stageTag}
-            </p>
-            <h3 className="type-headline-sm mt-2 text-cream">{current.title}</h3>
-            <p className="mt-2 text-base leading-6.5 text-cream/85">{current.body}</p>
+        <Reveal variant="fade-up" delay={80}>
+          <div
+            id={`${baseId}-stage-panel`}
+            role="tabpanel"
+            aria-labelledby={`${baseId}-stage-${activeIndex}`}
+            tabIndex={0}
+            className="mt-8 flex flex-col justify-between gap-6 rounded-lg border border-lime/30 bg-deep p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:flex-row sm:items-center sm:p-8"
+          >
+            <div className="max-w-xl">
+              <p className="text-xs font-medium tracking-[0.4px] text-lime">{current.stageTag}</p>
+              <h3 className="type-headline-sm mt-2 text-cream">{current.title}</h3>
+              <p className="mt-2 text-base leading-6.5 text-cream/85">{current.body}</p>
+            </div>
+            <div className="shrink-0 rounded-[10px] border border-lime/40 bg-charcoal px-4 py-2.5 text-xs font-medium tracking-[0.4px] text-lime">
+              {current.output}
+            </div>
           </div>
-
-          <div className="shrink-0 rounded-[10px] border border-lime/40 bg-charcoal px-4 py-2.5 text-xs font-medium tracking-[0.4px] text-lime">
-            {current.output}
-          </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -13,7 +13,8 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   images: {
-    qualities: [50, 75],
+    qualities: [50, 60, 75, 85],
+    formats: ["image/avif", "image/webp"],
   },
   async headers() {
     return [

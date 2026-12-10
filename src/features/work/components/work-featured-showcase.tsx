@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import workFeaturedDashboardImg from "@/assets/work/work-featured-dashboard.png";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 const modules = [
   { code: "الوحدة ١", title: "إدارة الطلبات" },
@@ -19,28 +20,20 @@ export function WorkFeaturedShowcase() {
   return (
     <section className="border-b border-border bg-(--surface-white) py-16 md:py-24">
       <div className="container-sabq space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal variant="fade-up" className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
-              ١ / نموذج منتج مميز
-            </p>
-            <h2 className="type-headline-lg mt-2 text-foreground">
-              نموذج بارز: منصة إدارة العمليات الموحدة
-            </h2>
+            <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">١ / نموذج منتج مميز</p>
+            <h2 className="type-headline-lg mt-2 text-foreground">نموذج بارز: منصة إدارة العمليات الموحدة</h2>
           </div>
           <span className="rounded-full bg-lime-soft px-4 py-1.5 text-sm font-medium text-deep dark:border dark:border-lime/25 dark:bg-surface-elevated dark:text-lime">
             نموذج تفاعلي للمنتج
           </span>
-        </div>
+        </Reveal>
 
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
-              منصات إدارة الأعمال
-            </p>
-            <h3 className="type-headline-md text-foreground">
-              نظام مركزي لإدارة المحتوى والعملاء والفريق
-            </h3>
+          <Reveal variant="fade-up" className="space-y-4 lg:col-span-5">
+            <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">منصات إدارة الأعمال</p>
+            <h3 className="type-headline-md text-foreground">نظام مركزي لإدارة المحتوى والعملاء والفريق</h3>
             <p className="text-lg leading-7.5 text-muted-foreground">
               نموذج تفاعلي يوضح كيف تجمع منصات سَبْق بين دورة النشر، متابعة طلبات العملاء، وصلاحيات
               الفريق في واجهة عربية واحدة واضحة.
@@ -54,17 +47,18 @@ export function WorkFeaturedShowcase() {
                 <ArrowLeft className="size-4" aria-hidden />
               </Link>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="space-y-4 rounded-xl border border-border bg-background p-4 dark:bg-card lg:col-span-7">
-            <div className="relative aspect-video w-full overflow-hidden rounded-[10px] border border-border">
+          <Reveal variant="fade-scale" delay={120} className="space-y-4 rounded-xl border border-border bg-background p-4 dark:bg-card lg:col-span-7">
+            <div className="group relative aspect-video w-full overflow-hidden rounded-[10px] border border-border">
               <Image
                 src={workFeaturedDashboardImg}
                 alt="نموذج لوحة تحكم منصة إدارة الأعمال والمحتوى"
                 fill
                 placeholder="blur"
+                quality={75}
                 sizes="(min-width: 1024px) 58vw, 100vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
             </div>
 
@@ -83,20 +77,13 @@ export function WorkFeaturedShowcase() {
                         : "border-border bg-(--surface-white) text-foreground hover:border-outline dark:bg-surface-elevated",
                     )}
                   >
-                    <span
-                      className={cn(
-                        "block text-xs font-medium",
-                        selected ? "text-lime dark:text-primary-foreground/80" : "text-muted-foreground dark:text-sage",
-                      )}
-                    >
-                      {mod.code}
-                    </span>
+                    <span className={cn("block text-xs font-medium", selected ? "text-lime dark:text-primary-foreground/80" : "text-muted-foreground dark:text-sage")}>{mod.code}</span>
                     <span className="mt-0.5 block text-sm font-medium">{mod.title}</span>
                   </button>
                 );
               })}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

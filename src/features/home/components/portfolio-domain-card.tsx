@@ -17,14 +17,15 @@ export function PortfolioDomainCard({
 
   return (
     <article className={cn("flex flex-col", className)}>
-      <div className="relative h-64 w-full overflow-hidden rounded-xl border border-border bg-deep shadow-card sm:h-72">
+      <div className="group relative h-64 w-full overflow-hidden rounded-xl border border-border bg-deep shadow-card sm:h-72">
         <Image
           src={imageSrc}
           alt={domain.title}
           fill
           placeholder="blur"
+          quality={75}
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
         />
       </div>
 

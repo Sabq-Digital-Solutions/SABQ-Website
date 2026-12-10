@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GeographicReachMap } from "@/shared/components/geographic-reach-map";
 import { geographicRegions } from "@/content/site";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 export function GeographicReachSection({
   title = "خبرتنا تتجاوز الحدود",
@@ -21,11 +22,9 @@ export function GeographicReachSection({
     <section className="bg-(--surface-white) py-16 md:py-24">
       <div className="container-sabq">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+          <Reveal variant="fade-up" className="space-y-6 lg:col-span-5">
             <div>
-              <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
-                ٧ / نطاق خدماتنا
-              </p>
+              <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">٧ / نطاق خدماتنا</p>
               <h2 className="type-headline-lg mt-2 text-foreground">{title}</h2>
               <p className="mt-4 text-base leading-6.5 text-muted-foreground">{lead}</p>
             </div>
@@ -51,20 +50,18 @@ export function GeographicReachSection({
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7">
+          <Reveal variant="fade-scale" delay={120} className="lg:col-span-7">
             <div className="rounded-xl border border-border bg-deep p-6 text-cream shadow-soft dark:bg-card sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-lg font-medium leading-7 text-cream">{active.fullName}</p>
                 <p className="text-xs font-medium tracking-[0.4px] text-lime">شبكة خدماتنا الإقليمية</p>
               </div>
-
               <GeographicReachMap active={active} />
-
               <p className="mt-4 text-sm leading-5.5 text-cream/80">{active.summary}</p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -3,10 +3,15 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import portfolioDashboardImg from "@/assets/home/portfolio-dashboard.png";
 import type { PortfolioDomain } from "@/content/site";
+import { Reveal } from "@/shared/components/reveal";
 
 export function PortfolioBusinessBanner({ domain }: { domain: PortfolioDomain }) {
   return (
-    <article className="bg-sabq-banner grid items-center overflow-hidden rounded-xl border border-lime/35 text-cream shadow-soft dark:border-border md:grid-cols-12">
+    <Reveal
+      variant="fade-up"
+      as="article"
+      className="bg-sabq-banner grid items-center overflow-hidden rounded-xl border border-lime/35 text-cream shadow-soft dark:border-border md:grid-cols-12"
+    >
       <div className="p-8 md:col-span-7 md:p-10">
         <p className="text-xs font-medium tracking-[0.4px] text-lime">{domain.eyebrow}</p>
         <h3 className="type-headline-md mt-3 text-cream">{domain.title}</h3>
@@ -22,16 +27,17 @@ export function PortfolioBusinessBanner({ domain }: { domain: PortfolioDomain })
         </div>
       </div>
 
-      <div className="relative min-h-64 self-stretch md:col-span-5">
+      <div className="group relative min-h-64 self-stretch overflow-hidden md:col-span-5">
         <Image
           src={portfolioDashboardImg}
           alt={domain.title}
           fill
           placeholder="blur"
+          quality={75}
           sizes="(min-width: 768px) 42vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
         />
       </div>
-    </article>
+    </Reveal>
   );
 }

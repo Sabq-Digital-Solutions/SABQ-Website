@@ -446,6 +446,62 @@
   padding-inline: 24px;
 }
 
+/* ─── Scroll-reveal animation keyframes ─── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Base hidden state — applied before element enters viewport */
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Triggered by IntersectionObserver — overrides reveal-hidden */
+@utility reveal-visible {
+  animation: fade-up var(--duration-reveal, 500ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
+@utility reveal-fade-hidden {
+  opacity: 0;
+}
+
+@utility reveal-fade-visible {
+  animation: fade-in var(--duration-reveal, 500ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
+@utility reveal-scale-hidden {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+@utility reveal-scale-visible {
+  animation: fade-in-scale var(--duration-reveal, 500ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

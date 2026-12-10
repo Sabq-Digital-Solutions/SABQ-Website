@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Layers, Sparkles } from "lucide-react";
 import { ROUTES } from "@/routes";
+import { Reveal } from "@/shared/components/reveal";
 
 export function DecisionModel() {
   return (
     <section className="bg-(--surface-white) py-16 md:py-24">
       <div className="container-sabq">
-        <div>
+        <Reveal variant="fade-up">
           <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
             ٣ / مقارنة الحلول
           </p>
           <h2 className="type-headline-lg mt-2 text-foreground">نظام جاهز أم تطوير مخصص؟</h2>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          <article className="flex flex-col justify-between gap-8 rounded-xl border border-border bg-surface-secondary p-8 dark:bg-card lg:col-span-5">
+          <Reveal variant="fade-up" delay={80} as="article" className="flex flex-col justify-between gap-8 rounded-xl border border-border bg-surface-secondary p-8 dark:bg-card lg:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-md bg-mist px-2.5 py-1 text-xs font-medium text-deep dark:bg-surface-elevated dark:text-lime">
@@ -50,9 +51,9 @@ export function DecisionModel() {
                 <ArrowLeft className="size-4" aria-hidden />
               </Link>
             </div>
-          </article>
+          </Reveal>
 
-          <article className="bg-sabq-decision flex flex-col justify-between gap-8 rounded-xl border border-forest/50 p-8 text-cream shadow-soft dark:border-border lg:col-span-7">
+          <Reveal variant="fade-up" delay={160} as="article" className="bg-sabq-decision flex flex-col justify-between gap-8 rounded-xl border border-forest/50 p-8 text-cream shadow-soft dark:border-border lg:col-span-7">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-md border border-sage/30 bg-deep/70 px-2.5 py-1 text-xs font-medium text-sage">
@@ -91,7 +92,7 @@ export function DecisionModel() {
                 <ArrowLeft className="size-4" aria-hidden />
               </Link>
             </div>
-          </article>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/shared/components/reveal";
 
 export function PageHero({
   eyebrow,
@@ -19,10 +20,20 @@ export function PageHero({
         aria-hidden
       />
       <div className="container-sabq relative pb-24 pt-28 md:pb-32 md:pt-36">
-        <p className="eyebrow text-sage">{eyebrow}</p>
-        <h1 className="heading-display mt-6 max-w-4xl text-5xl text-cream md:text-7xl">{title}</h1>
-        {lead && <p className="mt-8 max-w-2xl text-lg leading-loose text-on-dark-muted md:text-xl">{lead}</p>}
-        {children && <div className="mt-10">{children}</div>}
+        <Reveal variant="fade-up">
+          <p className="eyebrow text-sage">{eyebrow}</p>
+          <h1 className="heading-display mt-6 max-w-4xl text-5xl text-cream md:text-7xl">{title}</h1>
+        </Reveal>
+        {lead && (
+          <Reveal variant="fade-up" delay={120}>
+            <p className="mt-8 max-w-2xl text-lg leading-loose text-on-dark-muted md:text-xl">{lead}</p>
+          </Reveal>
+        )}
+        {children && (
+          <Reveal variant="fade-up" delay={200}>
+            <div className="mt-10">{children}</div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

@@ -2,24 +2,27 @@ import Image from "next/image";
 import mapLightImg from "@/assets/home/section-visual-extra.png";
 import mapDarkImg from "@/assets/home/section-visual-dark.png";
 import type { RegionInfo } from "@/content/site";
+import { Reveal } from "@/shared/components/reveal";
 
 export function GeographicReachMap({ active }: { active: RegionInfo }) {
   return (
-    <div className="mt-5 overflow-hidden rounded-lg border border-forest/50 bg-deep dark:border-border dark:bg-charcoal">
-      <div className="relative aspect-video w-full overflow-hidden">
+    <Reveal variant="fade-scale" className="mt-5 overflow-hidden rounded-lg border border-forest/50 bg-deep dark:border-border dark:bg-charcoal">
+      <div className="group relative aspect-video w-full overflow-hidden">
         <Image
           src={mapLightImg}
           alt={`خريطة تغطية خدمات سَبْق — ${active.fullName}`}
           fill
+          quality={75}
           sizes="(min-width: 1024px) 58vw, 100vw"
-          className="object-cover dark:hidden"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] dark:hidden"
         />
         <Image
           src={mapDarkImg}
           alt={`خريطة تغطية خدمات سَبْق — ${active.fullName}`}
           fill
+          quality={75}
           sizes="(min-width: 1024px) 58vw, 100vw"
-          className="hidden object-cover dark:block"
+          className="hidden object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] dark:block"
         />
       </div>
 
@@ -31,6 +34,6 @@ export function GeographicReachMap({ active }: { active: RegionInfo }) {
         <span className="text-cream/85">{active.focus}</span>
         <span className="tracking-[0.4px] text-cream/75">{active.timezone}</span>
       </div>
-    </div>
+    </Reveal>
   );
 }

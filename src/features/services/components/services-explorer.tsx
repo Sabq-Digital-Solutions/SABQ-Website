@@ -12,6 +12,7 @@ import businessPlatformsImg from "@/assets/services/business-platforms.png";
 import brandingCreativeImg from "@/assets/services/branding-creative.png";
 import { services } from "@/content/site";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 const serviceImages: Record<string, StaticImageData> = {
   "custom-software": customSoftwareImg,
@@ -63,14 +64,14 @@ export function ServicesExplorer() {
   return (
     <section className="border-b border-border bg-gradient-to-b from-background via-(--surface-white) to-mist/40 py-16 dark:to-background md:py-24">
       <div className="container-sabq">
-        <div>
+        <Reveal variant="fade-up">
           <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
             ١ / استكشاف تفاعلي
           </p>
           <h2 className="type-headline-lg mt-2 text-foreground">استكشف الخدمة المناسبة لعملك</h2>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
+        <Reveal variant="fade-up" delay={80} className="mt-10 grid items-start gap-8 lg:grid-cols-12">
           <div
             role="tablist"
             aria-label="مستكشف الخدمات"
@@ -145,7 +146,7 @@ export function ServicesExplorer() {
               <p className="text-lg leading-7.5 text-muted-foreground">{active.short}</p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,11 +1,12 @@
 import { whySabqCards } from "@/content/site";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 export function WhySabqSection() {
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container-sabq grid items-start gap-12 lg:grid-cols-12">
-        <div className="lg:sticky lg:top-28 lg:col-span-5">
+        <Reveal variant="fade-up" className="lg:sticky lg:top-28 lg:col-span-5">
           <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
             ٤ / لماذا سَبْق
           </p>
@@ -16,15 +17,18 @@ export function WhySabqSection() {
             نجمع بين الرؤية التحليلية للأعمال وجودة التنفيذ الهندسي لنمنحك منتجًا يخدم فريقك وعملاءك
             بثبات.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
           {whySabqCards.map((card, i) => {
             const isFeatured = card.variant === "featured";
             const isBorderedTop = card.variant === "bordered-top";
             return (
-              <article
+              <Reveal
                 key={card.num}
+                variant="fade-up"
+                delay={i * 80}
+                as="article"
                 className={cn(
                   "rounded-lg p-7 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   i % 2 === 1 && "sm:translate-y-4",
@@ -49,7 +53,7 @@ export function WhySabqSection() {
                 <p className={cn("mt-2 text-base leading-6.5", isFeatured ? "text-cream/85" : "text-muted-foreground")}>
                   {card.body}
                 </p>
-              </article>
+              </Reveal>
             );
           })}
         </div>

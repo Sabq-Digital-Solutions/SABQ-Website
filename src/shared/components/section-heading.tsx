@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 export function SectionHeading({
   eyebrow,
@@ -15,7 +16,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <Reveal as="div" className={cn("max-w-3xl", className)}>
       <p className={cn("eyebrow", tone === "dark" ? "text-sage" : "text-forest")}>{eyebrow}</p>
       <h2
         className={cn(
@@ -35,6 +36,6 @@ export function SectionHeading({
           {lead}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 }

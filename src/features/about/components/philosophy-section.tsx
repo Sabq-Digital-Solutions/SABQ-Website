@@ -1,11 +1,12 @@
 import Image from "next/image";
 import aboutPhilosophyImg from "@/assets/about/about-philosophy.png";
+import { Reveal } from "@/shared/components/reveal";
 
 export function PhilosophySection() {
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container-sabq grid items-center gap-12 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-6">
+        <Reveal variant="fade-up" className="space-y-6 lg:col-span-6">
           <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
             ٣ / فلسفتنا
           </p>
@@ -20,22 +21,23 @@ export function PhilosophySection() {
             بهذا الفهم العميق، نختار الحل البرمجي الأبسط والأكثر تأثيرًا، لتصبح التكنولوجيا أداة تمكين
             حقيقية لا عبئًا تشغيليًا إضافيًا.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-6">
+        <Reveal variant="fade-scale" delay={120} className="lg:col-span-6">
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-            <div className="relative aspect-[1200/896] w-full">
+            <div className="group relative aspect-[1200/896] w-full overflow-hidden">
               <Image
                 src={aboutPhilosophyImg}
                 alt="فلسفة العمل والتخطيط في سَبْق"
                 fill
                 placeholder="blur"
+                quality={75}
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

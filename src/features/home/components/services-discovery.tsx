@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { services } from "@/content/site";
 import { ROUTES } from "@/routes";
 import { cn } from "@/shared/lib/utils";
+import { Reveal } from "@/shared/components/reveal";
 
 export function ServicesDiscovery() {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -34,7 +35,7 @@ export function ServicesDiscovery() {
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container-sabq">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <Reveal variant="fade-up" className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
               ٢ / استكشاف الخدمات
@@ -44,9 +45,9 @@ export function ServicesDiscovery() {
           <p className="max-w-md text-base leading-6.5 text-muted-foreground">
             اختر أي خدمة لاستعراض تفاصيلها ومعاينة شكل النظام المصاحب لها.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
+        <Reveal variant="fade-up" delay={80} className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
           <div
             role="tablist"
             aria-label="قائمة خدمات سَبْق"
@@ -143,7 +144,7 @@ export function ServicesDiscovery() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
