@@ -9,7 +9,7 @@ const heroCards = [
   { slug: "custom-software", tag: "١ · مخصص", label: "تطوير البرمجيات المخصصة", column: "inner", highlight: false },
   { slug: "education-systems", tag: "٣ · تعليمي", label: "الأنظمة التعليمية", column: "inner", highlight: false },
   { slug: "business-platforms", tag: "٥ · عمليات", label: "منصات المحتوى والأعمال", column: "inner", highlight: false },
-  { slug: "saas-products", tag: "٢ · جاهز", label: "منتجات جاهزة بالاشتراك", column: "outer", highlight: false },
+  { slug: "pharmacy-ecommerce", tag: "٢ · صيدليات", label: "متاجر إلكترونية للصيدليات", column: "outer", highlight: false },
   { slug: "clinic-management", tag: "٤ · طبي", label: "إدارة العيادات والمراكز", column: "outer", highlight: false },
   { slug: "branding-creative", tag: "٦ · هوية", label: "الهوية والخدمات الإبداعية", column: "outer", highlight: true },
 ] as const;
@@ -33,7 +33,7 @@ export function ServicesHero() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
             <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-sm text-cream/85">
-              من المنتج الجاهز إلى التطوير المخصص
+              من التطوير المخصص إلى الحلول القطاعية
             </span>
 
             <h1 className="type-display-xl text-cream">
@@ -45,8 +45,8 @@ export function ServicesHero() {
             </h1>
 
             <p className="max-w-xl text-lg leading-7.5 text-cream/85">
-              نساعدك تختار الأنسب لعملك وتبدأ بسرعة: أنظمة مخصصة، برامج جاهزة بالاشتراك، منصات
-              تعليمية، وإدارة عيادات وهوية متماسكة.
+              نساعدك تختار الأنسب لعملك وتبدأ بثقة: أنظمة مخصصة، متاجر إلكترونية للصيدليات،
+              منصات تعليمية، إدارة عيادات، وهوية متماسكة.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -58,10 +58,10 @@ export function ServicesHero() {
                 <ArrowLeft className="size-4" aria-hidden />
               </a>
               <a
-                href="#solution-comparison"
+                href="#service-explorer"
                 className="inline-flex items-center justify-center rounded-[10px] border border-cream/25 bg-charcoal/40 px-6 py-3.5 text-sm font-medium text-cream transition-colors duration-150 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
               >
-                قارن المسارات
+                استعرض تفاصيل كل خدمة
               </a>
             </div>
           </div>

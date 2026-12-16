@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import customSoftwareImg from "@/assets/services/custom-software.png";
-import saasProductsImg from "@/assets/services/saas-products.png";
+import pharmacyEcommerceImg from "@/assets/services/saas-products.png";
 import educationSystemsImg from "@/assets/services/education-systems.png";
 import clinicManagementImg from "@/assets/services/clinic-management.png";
 import businessPlatformsImg from "@/assets/services/business-platforms.png";
@@ -45,21 +45,21 @@ export function ServicesEditorialGrid() {
             </div>
           </Reveal>
 
-          {/* 2. SaaS Products */}
+          {/* 2. Pharmacy E-Commerce */}
           <Reveal variant="fade-up" as="article" className="grid items-center gap-8 border-b border-border pb-12 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-6">
-              <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">٢ / منتجات جاهزة بالاشتراك</p>
-              <h3 className="type-headline-md text-foreground">منتجات برمجية جاهزة بالاشتراك</h3>
-              <p className="text-lg leading-7.5 text-muted-foreground">منصات جاهزة بالاشتراك، تبدأ بها سريعًا دون بناء كل شيء من الصفر.</p>
-              <Link href="/services/saas-products" className="inline-flex items-center gap-1.5 text-sm font-medium text-sabq transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-lime">
-                <span>استكشف الباقات الجاهزة</span>
+              <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">٢ / متاجر الصيدليات</p>
+              <h3 className="type-headline-md text-foreground">متاجر إلكترونية للصيدليات</h3>
+              <p className="text-lg leading-7.5 text-muted-foreground">متاجر وتطبيقات متكاملة لبيع الأدوية ومنتجات العناية أونلاين مع إدارة الوصفات والمخزون والتوصيل.</p>
+              <Link href="/services/pharmacy-ecommerce" className="inline-flex items-center gap-1.5 text-sm font-medium text-sabq transition-colors hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-lime">
+                <span>استكشف متجر الصيدليات</span>
                 <ArrowLeft className="size-3.5" aria-hidden />
               </Link>
             </div>
             <div className="group relative aspect-4/3 overflow-hidden rounded-xl border border-border lg:col-span-6">
               <Image
-                src={saasProductsImg}
-                alt="منتجات برمجية جاهزة بالاشتراك"
+                src={pharmacyEcommerceImg}
+                alt="متاجر إلكترونية للصيدليات"
                 fill
                 placeholder="blur"
                 quality={75}

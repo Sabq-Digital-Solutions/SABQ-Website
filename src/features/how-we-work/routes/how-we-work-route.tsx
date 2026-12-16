@@ -174,8 +174,8 @@ export function HowWeWorkRoute() {
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="rounded-lg border border-sage/25 bg-charcoal/40 p-4">
-                    <p className="text-sm font-medium text-cream">منتج جاهز</p>
-                    <p className="mt-1 text-xs text-cream/75">انطلاق سريع بتكلفة اشتراك واضحة</p>
+                    <p className="text-sm font-medium text-cream">أنظمة قطاعية</p>
+                    <p className="mt-1 text-xs text-cream/75">حلول تعليمية وطبية مهيأة لعملك</p>
                   </div>
                   <div className="rounded-lg bg-lime p-4 text-deep">
                     <p className="text-sm font-medium">تطوير مخصص</p>
@@ -189,7 +189,7 @@ export function HowWeWorkRoute() {
               <div className="space-y-3 lg:col-span-5">
                 <span className="text-3xl font-bold text-lime-deep dark:text-lime">٢</span>
                 <h3 className="type-headline-md text-foreground">الاقتراح</h3>
-                <p className="font-medium text-foreground">نوضح الخيارات: منتج جاهز أم تطوير مخصص.</p>
+                <p className="font-medium text-foreground">نوضح الخيارات: أنظمة قطاعية أم تطوير مخصص.</p>
                 <p className="text-sm leading-6 text-muted-foreground">نضع أمامك البدائل المتاحة بشفافية كاملة مع توضيح مزايا كل خيار وتأثيره على الوقت والميزانية، لتتخذ قرارك بناءً على مصلحة مشروعك.</p>
               </div>
             </Reveal>

@@ -120,7 +120,7 @@ export function ContactForm() {
           <span className="mb-2 block text-sm font-medium text-foreground">الميزانية المتوقعة (اختياري)</span>
           <select name="budget" className={fieldClass} defaultValue="undecided">
             <option value="undecided">لم نحدد بعد — نود مناقشتها معكم</option>
-            <option value="starter">ميزانية مبدئية (منتج جاهز / باقة اشتراك)</option>
+            <option value="starter">ميزانية مبدئية (موقع أو نظام أساسي)</option>
             <option value="mid">متوسطة (تخصيص أو نظام متكامل)</option>
             <option value="enterprise">مؤسسية (تطوير مخصص متكامل)</option>
           </select>

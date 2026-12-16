@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useId, useState, type KeyboardEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import customSoftwareImg from "@/assets/services/custom-software.png";
-import saasProductsImg from "@/assets/services/saas-products.png";
+import pharmacyEcommerceImg from "@/assets/services/saas-products.png";
 import educationSystemsImg from "@/assets/services/education-systems.png";
 import clinicManagementImg from "@/assets/services/clinic-management.png";
 import businessPlatformsImg from "@/assets/services/business-platforms.png";
@@ -16,7 +16,7 @@ import { Reveal } from "@/shared/components/reveal";
 
 const serviceImages: Record<string, StaticImageData> = {
   "custom-software": customSoftwareImg,
-  "saas-products": saasProductsImg,
+  "pharmacy-ecommerce": pharmacyEcommerceImg,
   "education-systems": educationSystemsImg,
   "clinic-management": clinicManagementImg,
   "business-platforms": businessPlatformsImg,
@@ -25,7 +25,7 @@ const serviceImages: Record<string, StaticImageData> = {
 
 const serviceTags: Record<string, string> = {
   "custom-software": "١ / برمجيات مخصصة",
-  "saas-products": "٢ / منتجات جاهزة بالاشتراك",
+  "pharmacy-ecommerce": "٢ / متاجر الصيدليات",
   "education-systems": "٣ / الأنظمة التعليمية",
   "clinic-management": "٤ / إدارة العيادات",
   "business-platforms": "٥ / منصات المحتوى والأعمال",

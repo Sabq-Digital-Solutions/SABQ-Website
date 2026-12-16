@@ -114,7 +114,7 @@ export default function ContactPage() {
                   <p className="text-xs font-medium text-lime">٢ · تحديد الاتجاه</p>
                   <p className="mt-1.5 text-sm font-medium text-cream">تحديد المسار الأنسب</p>
                   <p className="mt-1 text-xs leading-5 text-cream/75">
-                    منتج جاهز بالاشتراك أم تطوير برمجي مخصص.
+                    أنسب حل تقني لطبيعة عملك وحجم فريقك.
                   </p>
                 </div>
               </div>

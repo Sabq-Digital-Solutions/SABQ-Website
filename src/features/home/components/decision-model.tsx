@@ -11,7 +11,7 @@ export function DecisionModel() {
           <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
             ٣ / مقارنة الحلول
           </p>
-          <h2 className="type-headline-lg mt-2 text-foreground">نظام جاهز أم تطوير مخصص؟</h2>
+          <h2 className="type-headline-lg mt-2 text-foreground">حلول قطاعية أم تطوير مخصص؟</h2>
         </Reveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
@@ -19,20 +19,20 @@ export function DecisionModel() {
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-md bg-mist px-2.5 py-1 text-xs font-medium text-deep dark:bg-surface-elevated dark:text-lime">
-                  أنظمة جاهزة
+                  أنظمة قطاعية
                 </span>
                 <Layers className="size-5 text-forest dark:text-sage" aria-hidden />
               </div>
-              <h3 className="type-headline-sm mt-4 text-foreground">الأنظمة الجاهزة بالاشتراك</h3>
+              <h3 className="type-headline-sm mt-4 text-foreground">الأنظمة القطاعية المتكاملة</h3>
               <p className="mt-3 text-base leading-6.5 text-muted-foreground">
-                الخيار الأسرع للانطلاق الفوري بتكلفة شهرية أو سنوية واضحة دون أعباء التأسيس التقني.
+                أنظمة مجربة للعيادات والمراكز التعليمية ومنصات الأعمال، نهيئها بهويتك ونربطها باحتياجاتك الأساسية.
               </p>
 
               <ul className="mt-6 space-y-3 border-t border-border pt-6 text-sm leading-5.5 text-foreground">
                 {[
-                  "تفعيل وتشغيل سريع خلال أيام",
-                  "تحديثات مستمرة واستضافة مُدارة",
-                  "مثالي للعيادات والأكاديميات والشركات الناشئة",
+                  "بنية مجربة تقلص وقت التنفيذ",
+                  "تخصيص الواجهات والصلاحيات لهويتك",
+                  "مثالي للعيادات والأكاديميات ومنصات الأعمال",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
                     <CheckCircle2 className="size-4 shrink-0 text-forest dark:text-lime" aria-hidden />
@@ -44,10 +44,10 @@ export function DecisionModel() {
 
             <div>
               <Link
-                href={`${ROUTES.services}#s-saas-products`}
+                href={`${ROUTES.services}#service-categories`}
                 className="inline-flex items-center gap-2 text-sm font-medium text-sabq transition-colors duration-150 hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-lime"
               >
-                <span>اطلب عرض النظام الجاهز</span>
+                <span>استكشف الأنظمة القطاعية</span>
                 <ArrowLeft className="size-4" aria-hidden />
               </Link>
             </div>
