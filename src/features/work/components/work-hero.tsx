@@ -19,8 +19,8 @@ export function WorkHero() {
     <section className="bg-sabq-hero relative overflow-hidden border-b border-forest/40 text-cream">
       <Image src={calligraphyPattern} alt="" fill quality={50} sizes="100vw" className="pointer-events-none object-cover opacity-3" />
 
-      <div className="container-sabq relative space-y-10 py-16 md:py-24">
-        <Reveal variant="fade-up" className="mx-auto flex max-w-3xl flex-col items-center space-y-5 text-center">
+      <div className="container-sabq relative space-y-7 py-10 md:py-12">
+        <Reveal variant="fade-up" className="mx-auto flex max-w-3xl flex-col items-center space-y-3.5 text-center">
           <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-xs font-medium tracking-[0.4px] text-cream/85">
             معرض الحلول الرقمية
           </span>
@@ -30,7 +30,7 @@ export function WorkHero() {
           <p className="text-lg leading-7.5 text-cream/85">
             استكشف مجالات الحلول والمنصات التي نعمل على تطويرها لتسهيل الأعمال وتحسين التجارب الرقمية.
           </p>
-          <a href="#work-gallery" className="inline-flex items-center gap-2 rounded-[10px] bg-lime px-7 py-3.5 text-sm font-medium text-deep shadow-soft transition-colors hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
+          <a href="#work-gallery" className="sabq-specular inline-flex items-center gap-2 rounded-[10px] bg-lime px-7 py-3.5 text-sm font-medium text-deep shadow-soft transition-colors hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime">
             <span>استكشف نماذج الحلول</span>
             <ArrowLeft className="size-4" aria-hidden />
           </a>
@@ -46,7 +46,7 @@ export function WorkHero() {
                   card.featured ? "border-lime/35 bg-deep/85" : "border-cream/15 bg-charcoal/70 hover:border-lime/40",
                 )}
               >
-                <div className="relative h-44 w-full overflow-hidden">
+                <div className="relative h-36 w-full overflow-hidden">
                   <Image
                     src={card.image}
                     alt={card.title}

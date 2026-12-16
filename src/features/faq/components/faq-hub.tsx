@@ -164,7 +164,7 @@ export function FaqHub() {
           sizes="100vw"
           className="pointer-events-none object-cover opacity-3"
         />
-        <div className="container-sabq relative space-y-8 py-16 text-center md:py-24">
+        <div className="container-sabq relative space-y-6 py-10 text-center md:py-12">
           <Reveal variant="fade-up" className="mx-auto max-w-2xl space-y-4">
             <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-xs font-medium text-cream/85">
               مركز المعرفة · الأسئلة الشائعة

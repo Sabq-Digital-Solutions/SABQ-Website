@@ -126,7 +126,7 @@ export function ContactForm() {
               type="email"
               autoComplete="email"
               required
-              className={fieldClass}
+              className={cn(fieldClass, "text-right")}
               placeholder="name@company.com"
               dir="ltr"
             />
@@ -138,7 +138,7 @@ export function ContactForm() {
               type="tel"
               autoComplete="tel"
               required
-              className={fieldClass}
+              className={cn(fieldClass, "text-right")}
               placeholder="+201024266801"
               dir="ltr"
             />

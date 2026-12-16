@@ -29,9 +29,9 @@ export function ServicesHero() {
         className="pointer-events-none object-cover opacity-3"
       />
 
-      <div className="container-sabq relative py-16 md:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
+      <div className="container-sabq relative py-10 md:py-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-6">
             <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-sm text-cream/85">
               من التطوير المخصص إلى الحلول القطاعية
             </span>
@@ -75,7 +75,7 @@ export function ServicesHero() {
                   <Link
                     key={card.slug}
                     href={`/services/${card.slug}`}
-                    className="sabq-specular-card group flex min-h-37 flex-col justify-between rounded-2xl border border-cream/15 bg-charcoal/75 p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                    className="sabq-specular-card group flex min-h-30 flex-col justify-between rounded-2xl border border-cream/15 bg-charcoal/75 p-5 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium tracking-[0.4px] text-lime">{card.tag}</span>
@@ -88,7 +88,7 @@ export function ServicesHero() {
               })}
             </div>
 
-            <div className="space-y-4 sm:pt-8">
+            <div className="space-y-4 sm:pt-5">
               {outerCards.map((card) => {
                 const service = services.find((s) => s.slug === card.slug);
                 const Icon = service?.icon;
@@ -97,7 +97,7 @@ export function ServicesHero() {
                     key={card.slug}
                     href={`/services/${card.slug}`}
                     className={cn(
-                      "sabq-specular-card group flex min-h-37 flex-col justify-between rounded-2xl border p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                      "sabq-specular-card group flex min-h-30 flex-col justify-between rounded-2xl border p-5 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                       card.highlight
                         ? "border-lime/30 bg-deep/90"
                         : "border-cream/15 bg-charcoal/75",

@@ -23,7 +23,7 @@ export function AboutHero() {
         aria-hidden
       />
 
-      <div className="container-sabq relative flex flex-col justify-between gap-16 py-16 md:min-h-150 md:py-24">
+      <div className="container-sabq relative flex flex-col justify-between gap-10 py-10 md:py-12">
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <Reveal variant="fade-up" className="lg:col-span-7">
             <h1 className="type-display-xl text-cream">
@@ -57,7 +57,7 @@ export function AboutHero() {
             <Reveal variant="fade-up" delay={120}>
               <Link
                 href="#what-we-do"
-                className="group flex min-h-42.5 flex-col justify-between rounded-xl bg-lime p-6 text-deep shadow-soft transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+                className="sabq-specular-card group flex min-h-34 flex-col justify-between rounded-xl bg-lime p-5 text-deep shadow-soft transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-lg font-medium leading-7">ماذا نبني؟</span>
@@ -71,7 +71,7 @@ export function AboutHero() {
             </Reveal>
 
             <Reveal variant="fade-up" delay={180}>
-              <div className="flex min-h-42.5 flex-col justify-between rounded-xl border border-mist bg-surface-elevated p-6 text-deep shadow-soft dark:bg-cream">
+              <div className="sabq-specular-card flex min-h-34 flex-col justify-between rounded-xl border border-mist bg-surface-elevated p-5 text-deep shadow-soft dark:bg-cream">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium tracking-[0.4px] text-forest">منهجية البناء</p>
                   <Sparkles className="size-4 text-forest" aria-hidden />

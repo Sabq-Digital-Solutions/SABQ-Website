@@ -29,8 +29,8 @@ export function ServiceDetailView({ detail }: { detail: ServiceDetailConfig }) {
           className="pointer-events-none object-cover opacity-3"
         />
 
-        <div className="container-sabq relative py-14 md:py-20">
-          <nav aria-label="مسار التنقل" className="mb-8 flex items-center gap-2 text-xs text-cream/75">
+        <div className="container-sabq relative py-8 md:py-10">
+          <nav aria-label="مسار التنقل" className="mb-4 flex items-center gap-2 text-xs text-cream/75">
             <Link href={ROUTES.home} className="hover:text-lime">
               الرئيسية
             </Link>
@@ -42,8 +42,8 @@ export function ServiceDetailView({ detail }: { detail: ServiceDetailConfig }) {
             <span className="font-medium text-lime">{detail.badge}</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-6">
               <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-xs font-medium text-cream/85">
                 {detail.badge}
               </span>
@@ -64,8 +64,8 @@ export function ServiceDetailView({ detail }: { detail: ServiceDetailConfig }) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-xl border border-lime/25 bg-charcoal/80 p-5 shadow-card">
-                <div className="sabq-specular-card relative aspect-16/10 w-full overflow-hidden rounded-lg">
+              <div className="overflow-hidden rounded-xl border border-lime/25 bg-charcoal/80 p-4 shadow-card">
+                <div className="sabq-specular-card relative aspect-video w-full overflow-hidden rounded-lg">
                   <Image
                     src={detail.image}
                     alt={detail.badge}
@@ -76,15 +76,15 @@ export function ServiceDetailView({ detail }: { detail: ServiceDetailConfig }) {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-4 flex items-center justify-between border-b border-sage/20 pb-3">
+                <div className="mt-3 flex items-center justify-between border-b border-sage/20 pb-2.5">
                   <span className="text-sm font-medium text-cream">{detail.previewTitle}</span>
                   <span className="text-xs font-medium text-lime">{detail.previewTag}</span>
                 </div>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-2.5 space-y-1.5">
                   {detail.previewRows.map((row) => (
                     <li
                       key={row.label}
-                      className="flex items-center justify-between rounded-md border border-cream/10 bg-deep/60 px-3.5 py-2 text-xs"
+                      className="flex items-center justify-between rounded-md border border-cream/10 bg-deep/60 px-3 py-1.5 text-xs"
                     >
                       <span className="flex items-center gap-2 text-cream/90">
                         <CheckCircle2 className="size-3.5 text-lime" aria-hidden />
