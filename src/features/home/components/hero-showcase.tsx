@@ -3,13 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, Code2, Globe, Rocket } from "lucide-react";
 import calligraphyPattern from "@/assets/hero-calligraphy-figma.png";
 import { HeroVisualStage } from "@/features/home/components/hero-visual-stage";
 import { heroSlides } from "@/content/site";
 import { ROUTES } from "@/routes";
 import { cn } from "@/shared/lib/utils";
 import { Reveal } from "@/shared/components/reveal";
+
+const heroHighlights = [
+  { icon: Globe, value: "RTL أصيل", label: "واجهات عربية" },
+  { icon: Rocket, value: "إطلاق سريع", label: "جاهز أو مخصص" },
+  { icon: Code2, value: "ملكية كاملة", label: "للنظام والكود" },
+] as const;
 
 export function HeroShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -26,7 +32,7 @@ export function HeroShowcase() {
   }
 
   return (
-    <section className="bg-sabq-hero relative overflow-hidden border-b border-forest/40 text-cream">
+    <section className="bg-sabq-hero relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden border-b border-forest/40 text-cream">
       <Image
         src={calligraphyPattern}
         alt=""
@@ -36,19 +42,14 @@ export function HeroShowcase() {
         className="pointer-events-none object-cover opacity-3"
       />
 
-      <div className="container-sabq relative py-12 md:py-16">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="flex flex-col justify-between gap-10 lg:col-span-5 lg:min-h-145">
+      <div className="container-sabq relative py-8 md:py-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col justify-center gap-6 lg:col-span-5">
             <div className="space-y-6">
               <Reveal variant="fade-up">
-                <p className="inline-flex items-center gap-2 text-sm leading-5.5 text-cream/85">
-                  <ShieldCheck className="size-4 shrink-0 text-lime" aria-hidden />
-                  <span>أنظمة موثوقة. في أي وقت ومن أي مكان.</span>
-                </p>
-
                 <h1
                   key={`title-${current.id}`}
-                  className="type-display-xl animate-sabq-panel whitespace-pre-line text-cream lg:min-h-56 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18"
+                  className="type-display-xl animate-sabq-panel whitespace-pre-line text-cream lg:min-h-52 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18"
                 >
                   {current.headlineTop}
                   <br />
@@ -56,20 +57,8 @@ export function HeroShowcase() {
                 </h1>
               </Reveal>
 
-              <Reveal variant="fade-up" delay={80}>
-                <div className="flex items-center gap-4">
-                  <div className="flex -space-x-2.5 space-x-reverse" aria-hidden>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-deep bg-forest text-xs font-medium text-cream">م</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-deep bg-sage text-xs font-semibold text-deep">س</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-deep bg-sabq text-xs font-medium text-cream">ع</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-deep bg-lime text-xs font-bold tabular-nums text-deep">+٤٠</span>
-                  </div>
-                  <span className="text-sm leading-5.5 text-cream/85">عميل وشريك نجاح</span>
-                </div>
-              </Reveal>
-
               <Reveal variant="fade-up" delay={120}>
-                <div className="flex items-center gap-3 pt-2">
+                <div className="flex items-center gap-3">
                   <span className="h-px flex-1 border-b border-dashed border-cream/25" aria-hidden />
                   <Link
                     href={ROUTES.contact}
@@ -82,21 +71,24 @@ export function HeroShowcase() {
                   <span className="h-px flex-1 border-b border-dashed border-cream/25" aria-hidden />
                 </div>
               </Reveal>
+
+              <Reveal variant="fade-up" delay={180}>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {heroHighlights.map((item) => (
+                    <div
+                      key={item.value}
+                      className="group rounded-xl border border-cream/15 bg-deep/60 p-3 text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-lime/45"
+                    >
+                      <item.icon className="mx-auto size-4 text-lime transition-transform duration-300 group-hover:scale-110" aria-hidden />
+                      <p className="mt-1.5 text-xs font-semibold text-cream">{item.value}</p>
+                      <p className="mt-0.5 text-[11px] text-sage">{item.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
             </div>
 
-            <Reveal variant="fade-up" delay={160} className="space-y-6 pt-2">
-              <div className="max-w-sm space-y-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="grid h-7 w-7 place-items-center rounded-[10px] border border-lime/40 bg-deep text-lime">
-                    <Sparkles className="size-3.5" aria-hidden />
-                  </span>
-                  <span className="eyebrow text-sage">ليه تختار سَبْق ؟</span>
-                </div>
-                <p key={`why-${current.id}`} className="animate-sabq-panel text-sm leading-5.5 text-cream/85">
-                  {current.whyBody}
-                </p>
-              </div>
-
+            <Reveal variant="fade-up" delay={160} className="pt-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1" role="tablist" aria-label="شرائح العرض">
                   {heroSlides.map((slide, idx) => (
@@ -131,7 +123,6 @@ export function HeroShowcase() {
           <Reveal variant="fade-scale" delay={100} className="lg:col-span-7">
             <HeroVisualStage
               activeIndex={activeIndex}
-              current={current}
               onSelect={setActiveIndex}
               onPrev={handlePrev}
               onNext={handleNext}
