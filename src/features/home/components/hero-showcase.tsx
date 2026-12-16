@@ -38,6 +38,7 @@ export function HeroShowcase() {
         alt=""
         fill
         quality={50}
+        loading="lazy"
         sizes="100vw"
         className="pointer-events-none object-cover opacity-3"
       />
@@ -49,7 +50,7 @@ export function HeroShowcase() {
               <Reveal immediate variant="fade-up">
                 <h1
                   key={`title-${current.id}`}
-                  className="type-display-xl animate-sabq-panel whitespace-pre-line text-cream lg:min-h-52 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18"
+                  className="type-display-xl animate-sabq-hero-rise whitespace-pre-line text-cream lg:min-h-52 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18"
                 >
                   {current.headlineTop}
                   <br />

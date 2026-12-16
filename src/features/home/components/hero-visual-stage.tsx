@@ -41,8 +41,9 @@ export function HeroVisualStage({
           fill
           priority
           fetchPriority="high"
+          quality={60}
           placeholder="blur"
-          sizes="(min-width: 1024px) 58vw, 100vw"
+          sizes="(min-width: 1024px) 58vw, calc(100vw - 2rem)"
           className="object-cover"
         />
         <div className="bg-sabq-hero-vignette pointer-events-none absolute inset-0" aria-hidden />
@@ -101,7 +102,8 @@ export function HeroVisualStage({
                     src={thumb}
                     alt=""
                     fill
-                    sizes="120px"
+                    quality={60}
+                    sizes="110px"
                     className="object-cover transition-transform duration-240 group-hover:scale-105"
                   />
                 </div>
