@@ -35,7 +35,10 @@ export function ServicesDiscovery() {
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container-sabq">
-        <Reveal variant="fade-up" className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <Reveal
+          variant="fade-up"
+          className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
+        >
           <div>
             <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
               ٢ / استكشاف الخدمات
@@ -43,11 +46,15 @@ export function ServicesDiscovery() {
             <h2 className="type-headline-lg mt-2 text-foreground">استكشف حلول سَبْق</h2>
           </div>
           <p className="max-w-md text-base leading-6.5 text-muted-foreground">
-            اختر أي خدمة لاستعراض تفاصيلها ومعاينة شكل النظام المصاحب لها.
+            اختر خدمة لاستعراض تفاصيلها ومعاينة شكل النظام المصاحب لها.
           </p>
         </Reveal>
 
-        <Reveal variant="fade-up" delay={80} className="mt-12 grid items-stretch gap-8 lg:grid-cols-12">
+        <Reveal
+          variant="fade-up"
+          delay={80}
+          className="mt-12 grid items-stretch gap-8 lg:grid-cols-12"
+        >
           <div
             role="tablist"
             aria-label="قائمة خدمات سَبْق"
@@ -68,7 +75,7 @@ export function ServicesDiscovery() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedIndex(i)}
                   className={cn(
-                    "flex min-h-15.5 cursor-pointer items-center justify-between gap-4 rounded-[10px] border px-5 py-3.5 text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "sabq-specular flex min-h-15.5 cursor-pointer items-center justify-between gap-4 rounded-[10px] border px-5 py-3.5 text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
                       ? "border-deep bg-deep text-white shadow-card dark:border-primary dark:bg-primary dark:text-primary-foreground"
                       : "border-border bg-card text-foreground hover:border-outline",
@@ -78,7 +85,9 @@ export function ServicesDiscovery() {
                     <service.icon
                       className={cn(
                         "size-4 shrink-0",
-                        isSelected ? "text-lime dark:text-primary-foreground" : "text-forest dark:text-lime",
+                        isSelected
+                          ? "text-lime dark:text-primary-foreground"
+                          : "text-forest dark:text-lime",
                       )}
                       aria-hidden
                     />
@@ -87,7 +96,9 @@ export function ServicesDiscovery() {
                   <span
                     className={cn(
                       "text-xs font-medium tracking-[0.4px]",
-                      isSelected ? "text-lime dark:text-primary-foreground" : "text-muted-foreground",
+                      isSelected
+                        ? "text-lime dark:text-primary-foreground"
+                        : "text-muted-foreground",
                     )}
                   >
                     {["١", "٢", "٣", "٤", "٥", "٦"][i] ?? i + 1}
@@ -104,7 +115,7 @@ export function ServicesDiscovery() {
               role="tabpanel"
               aria-labelledby={`${baseId}-tab-${selectedIndex}`}
               tabIndex={0}
-              className="bg-sabq-stage animate-sabq-panel flex h-full flex-col justify-between gap-6 rounded-lg border border-forest/40 p-7 text-cream shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:p-8"
+              className="sabq-specular-card bg-sabq-stage animate-sabq-panel flex h-full flex-col justify-between gap-6 rounded-lg border border-forest/40 p-7 text-cream shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-sage/20 pb-4">

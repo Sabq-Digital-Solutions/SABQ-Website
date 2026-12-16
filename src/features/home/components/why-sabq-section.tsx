@@ -30,7 +30,7 @@ export function WhySabqSection() {
                 delay={i * 120}
                 as="article"
                 className={cn(
-                  "rounded-lg p-7 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-card",
+                  "sabq-specular-card rounded-lg p-7 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-card",
                   i % 2 === 1 && "sm:translate-y-4 sm:hover:translate-y-2.5",
                   isFeatured && "border border-lime/30 bg-deep text-cream shadow-card dark:bg-card",
                   isBorderedTop && "border-t-2 border-t-lime-deep bg-transparent text-foreground",

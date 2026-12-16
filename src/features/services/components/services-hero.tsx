@@ -52,14 +52,14 @@ export function ServicesHero() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#service-categories"
-                className="inline-flex items-center gap-2 rounded-[10px] bg-lime px-7 py-3.5 text-sm font-medium text-deep shadow-soft transition-colors duration-150 hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                className="sabq-specular inline-flex items-center gap-2 rounded-[10px] bg-lime px-7 py-3.5 text-sm font-medium text-deep shadow-soft transition-colors duration-150 hover:bg-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
               >
                 <span>استكشف الحلول الستة</span>
                 <ArrowLeft className="size-4" aria-hidden />
               </a>
               <a
                 href="#service-explorer"
-                className="inline-flex items-center justify-center rounded-[10px] border border-cream/25 bg-charcoal/40 px-6 py-3.5 text-sm font-medium text-cream transition-colors duration-150 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                className="sabq-specular inline-flex items-center justify-center rounded-[10px] border border-cream/25 bg-charcoal/40 px-6 py-3.5 text-sm font-medium text-cream transition-colors duration-150 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
               >
                 استعرض تفاصيل كل خدمة
               </a>
@@ -75,7 +75,7 @@ export function ServicesHero() {
                   <Link
                     key={card.slug}
                     href={`/services/${card.slug}`}
-                    className="group flex min-h-37 flex-col justify-between rounded-2xl border border-cream/15 bg-charcoal/75 p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                    className="sabq-specular-card group flex min-h-37 flex-col justify-between rounded-2xl border border-cream/15 bg-charcoal/75 p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium tracking-[0.4px] text-lime">{card.tag}</span>
@@ -97,7 +97,7 @@ export function ServicesHero() {
                     key={card.slug}
                     href={`/services/${card.slug}`}
                     className={cn(
-                      "group flex min-h-37 flex-col justify-between rounded-2xl border p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                      "sabq-specular-card group flex min-h-37 flex-col justify-between rounded-2xl border p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                       card.highlight
                         ? "border-lime/30 bg-deep/90"
                         : "border-cream/15 bg-charcoal/75",

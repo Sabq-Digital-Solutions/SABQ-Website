@@ -17,7 +17,7 @@ export function PortfolioDomainCard({
 
   return (
     <article className={cn("flex flex-col", className)}>
-      <div className="group relative h-64 w-full overflow-hidden rounded-xl border border-border bg-deep shadow-card sm:h-72">
+      <div className="sabq-specular-card group relative h-64 w-full overflow-hidden rounded-xl border border-border bg-deep shadow-card sm:h-72">
         <Image
           src={imageSrc}
           alt={domain.title}
@@ -29,7 +29,7 @@ export function PortfolioDomainCard({
         />
       </div>
 
-      <div className="relative z-10 mx-4 -mt-8 flex flex-1 flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-soft">
+      <div className="sabq-specular-card relative z-10 mx-4 -mt-8 flex flex-1 flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-soft">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">

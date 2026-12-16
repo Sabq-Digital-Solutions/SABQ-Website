@@ -25,7 +25,7 @@ export function PhilosophySection() {
 
         <Reveal variant="fade-scale" delay={120} className="lg:col-span-6">
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-            <div className="group relative aspect-[1200/896] w-full overflow-hidden">
+            <div className="sabq-specular-card group relative aspect-[1200/896] w-full overflow-hidden">
               <Image
                 src={aboutPhilosophyImg}
                 alt="فلسفة العمل والتخطيط في سَبْق"

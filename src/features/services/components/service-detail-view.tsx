@@ -65,7 +65,7 @@ export function ServiceDetailView({ detail }: { detail: ServiceDetailConfig }) {
 
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-xl border border-lime/25 bg-charcoal/80 p-5 shadow-card">
-                <div className="relative aspect-16/10 w-full overflow-hidden rounded-lg">
+                <div className="sabq-specular-card relative aspect-16/10 w-full overflow-hidden rounded-lg">
                   <Image
                     src={detail.image}
                     alt={detail.badge}

@@ -64,7 +64,7 @@ export function HeroShowcase() {
                     href={ROUTES.contact}
                     aria-label="ابدأ مشروعك الآن"
                     title="ابدأ مشروعك الآن"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cream/30 bg-deep/90 text-cream transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-deep"
+                    className="sabq-specular grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cream/30 bg-deep/90 text-cream transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-deep"
                   >
                     <ArrowLeft className="size-4" aria-hidden />
                   </Link>
@@ -77,7 +77,7 @@ export function HeroShowcase() {
                   {heroHighlights.map((item) => (
                     <div
                       key={item.value}
-                      className="group rounded-xl border border-cream/15 bg-deep/60 p-3 text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-lime/45"
+                      className="sabq-specular-card group rounded-xl border border-cream/15 bg-deep/60 p-3 text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-lime/45"
                     >
                       <item.icon className="mx-auto size-4 text-lime transition-transform duration-300 group-hover:scale-110" aria-hidden />
                       <p className="mt-1.5 text-xs font-semibold text-cream">{item.value}</p>

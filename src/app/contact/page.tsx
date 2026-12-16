@@ -219,7 +219,7 @@ export default function ContactPage() {
               <article
                 key={step.num}
                 className={cn(
-                  "rounded-xl border p-6",
+                  "sabq-specular-card rounded-xl border p-6",
                   step.highlight
                     ? "border-lime-deep bg-lime-soft text-deep"
                     : "border-border bg-background text-foreground dark:bg-card",

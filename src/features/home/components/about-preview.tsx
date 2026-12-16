@@ -52,7 +52,7 @@ export function AboutPreview() {
 
         <Reveal variant="fade-scale" delay={100} className="lg:col-span-5">
           <div className="relative overflow-hidden rounded-xl border border-border bg-deep shadow-card">
-            <div className="relative aspect-4/3 w-full overflow-hidden">
+            <div className="sabq-specular-card relative aspect-4/3 w-full overflow-hidden">
               <Image
                 src={aboutVisualImg}
                 alt="تخطيط معماري قبل كتابة الكود — استوديو سَبْق"
@@ -69,10 +69,6 @@ export function AboutPreview() {
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-6 py-4">
                 <span className="text-sm font-medium leading-5.5 text-cream">
                   تخطيط معماري قبل كتابة الكود
-                </span>
-                <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.4px] text-lime">
-                  <span className="h-2 w-2 rounded-full bg-lime" aria-hidden />
-                  استوديو سَبْق
                 </span>
               </div>
             </div>

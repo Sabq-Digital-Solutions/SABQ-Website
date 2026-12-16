@@ -21,7 +21,7 @@ export function ServicesComparison() {
               const isLast = idx === howWeWorkStages.length - 1;
               return (
                 <Reveal key={stage.num} variant="fade-scale" delay={idx * 130} duration={700}>
-                  <div className={cn("flex flex-col gap-1 rounded-[10px] border p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-card", isLast ? "border-lime bg-lime text-deep" : "border-border bg-card text-foreground")}>
+                  <div className={cn("sabq-specular-card flex flex-col gap-1 rounded-[10px] border p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-card", isLast ? "border-lime bg-lime text-deep" : "border-border bg-card text-foreground")}>
                     <span className={cn("text-xs font-medium tracking-[0.4px]", isLast ? "text-deep/80" : "text-muted-foreground dark:text-sage")}>{stage.num}</span>
                     <span className="text-lg font-medium leading-7">{stage.label}</span>
                   </div>
@@ -34,7 +34,7 @@ export function ServicesComparison() {
 
       <section className="bg-background pb-20">
         <div className="container-sabq">
-          <Reveal variant="fade-up" className="bg-sabq-about-cta flex flex-col justify-between gap-8 rounded-xl border border-forest/40 p-8 text-cream shadow-soft md:flex-row md:items-center md:p-12">
+          <Reveal variant="fade-up" className="sabq-specular-card bg-sabq-about-cta flex flex-col justify-between gap-8 rounded-xl border border-forest/40 p-8 text-cream shadow-soft md:flex-row md:items-center md:p-12">
             <div className="space-y-2">
               <p className="text-xs font-medium tracking-[0.4px] text-lime">٤ / استشارة مجانية</p>
               <h2 className="type-display-lg text-cream">مش متأكد أنهي حل مناسب لعملك؟</h2>

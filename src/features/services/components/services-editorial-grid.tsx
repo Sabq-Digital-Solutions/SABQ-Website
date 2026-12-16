@@ -23,7 +23,7 @@ export function ServicesEditorialGrid() {
         <div className="space-y-12">
           {/* 1. Custom Software */}
           <Reveal variant="fade-up" as="article" className="grid items-center gap-8 border-b border-border pb-12 lg:grid-cols-12">
-            <div className="group relative aspect-video overflow-hidden rounded-xl border border-border lg:col-span-7">
+            <div className="sabq-specular-card group relative aspect-video overflow-hidden rounded-xl border border-border lg:col-span-7">
               <Image
                 src={customSoftwareImg}
                 alt="تطوير البرمجيات المخصصة"
@@ -56,7 +56,7 @@ export function ServicesEditorialGrid() {
                 <ArrowLeft className="size-3.5" aria-hidden />
               </Link>
             </div>
-            <div className="group relative aspect-4/3 overflow-hidden rounded-xl border border-border lg:col-span-6">
+            <div className="sabq-specular-card group relative aspect-4/3 overflow-hidden rounded-xl border border-border lg:col-span-6">
               <Image
                 src={pharmacyEcommerceImg}
                 alt="متاجر إلكترونية للصيدليات"
@@ -71,7 +71,7 @@ export function ServicesEditorialGrid() {
 
           {/* 3 & 4. LMS + Clinics */}
           <Reveal variant="fade-up" className="grid gap-8 border-b border-border pb-12 lg:grid-cols-12">
-            <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
+            <article className="sabq-specular-card flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
               <div className="group relative aspect-video w-full overflow-hidden">
                 <Image src={educationSystemsImg} alt="الأنظمة التعليمية" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
               </div>
@@ -88,7 +88,7 @@ export function ServicesEditorialGrid() {
               </div>
             </article>
 
-            <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
+            <article className="sabq-specular-card flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
               <div className="group relative aspect-4/3 w-full overflow-hidden">
                 <Image src={clinicManagementImg} alt="إدارة العيادات والمراكز الطبية" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
               </div>
@@ -108,7 +108,7 @@ export function ServicesEditorialGrid() {
 
           {/* 5 & 6. Business Ops + Branding */}
           <Reveal variant="fade-up" className="grid gap-8 lg:grid-cols-12">
-            <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
+            <article className="sabq-specular-card flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
               <div className="group relative aspect-4/3 w-full overflow-hidden">
                 <Image src={businessPlatformsImg} alt="منصات المحتوى وإدارة الأعمال" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
               </div>
@@ -125,7 +125,7 @@ export function ServicesEditorialGrid() {
               </div>
             </article>
 
-            <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
+            <article className="sabq-specular-card flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-7">
               <div className="group relative aspect-video w-full overflow-hidden">
                 <Image src={brandingCreativeImg} alt="الهوية والخدمات الإبداعية" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
               </div>

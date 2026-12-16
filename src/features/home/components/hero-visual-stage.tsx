@@ -34,7 +34,7 @@ export function HeroVisualStage({
 }) {
   return (
     <div className="relative lg:col-span-7">
-      <div className="relative overflow-hidden rounded-xl border border-lime/30 bg-deep shadow-card sm:min-h-112 lg:min-h-116">
+      <div className="sabq-specular-card relative overflow-hidden rounded-xl border border-lime/30 bg-deep shadow-card sm:min-h-112 lg:min-h-116">
         <Image
           src={heroMainImg}
           alt="استوديو سَبْق لتطوير البرمجيات والهوية الرقمية"
@@ -74,7 +74,7 @@ export function HeroVisualStage({
           type="button"
           onClick={onPrev}
           aria-label="الشريحة السابقة"
-          className="absolute -start-4 top-1/2 z-20 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-lime/40 bg-deep text-cream shadow-card transition-all duration-200 hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+          className="sabq-specular absolute -inset-s-4 top-1/2 z-20 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-lime/40 bg-deep text-cream shadow-card transition-all duration-200 hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
         >
           <ChevronRight className="size-4" aria-hidden />
         </button>
@@ -90,7 +90,7 @@ export function HeroVisualStage({
                 type="button"
                 onClick={() => onSelect(idx)}
                 className={cn(
-                  "group flex cursor-pointer flex-col overflow-hidden rounded-md border bg-charcoal-card text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                  "sabq-specular group flex cursor-pointer flex-col overflow-hidden rounded-md border bg-charcoal-card text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                   selected
                     ? "border-lime bg-charcoal text-lime shadow-card"
                     : "border-cream/15 text-cream hover:border-cream/35",
@@ -121,7 +121,7 @@ export function HeroVisualStage({
           type="button"
           onClick={onNext}
           aria-label="الشريحة التالية"
-          className="absolute -end-4 top-1/2 z-20 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-lime/40 bg-deep text-cream shadow-card transition-all duration-200 hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+          className="sabq-specular absolute -inset-e-4 top-1/2 z-20 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-lime/40 bg-deep text-cream shadow-card transition-all duration-200 hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
         >
           <ChevronLeft className="size-4" aria-hidden />
         </button>

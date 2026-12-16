@@ -42,7 +42,7 @@ export function WorkHero() {
               <Link
                 href={card.href}
                 className={cn(
-                  "group block overflow-hidden rounded-2xl border transition-colors",
+                  "sabq-specular-card group block overflow-hidden rounded-2xl border transition-colors",
                   card.featured ? "border-lime/35 bg-deep/85" : "border-cream/15 bg-charcoal/70 hover:border-lime/40",
                 )}
               >

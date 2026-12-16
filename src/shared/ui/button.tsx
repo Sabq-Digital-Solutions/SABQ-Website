@@ -9,17 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        lime: "bg-lime text-deep font-semibold hover:bg-lime-bright",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        default: "sabq-specular bg-primary text-primary-foreground hover:bg-primary-hover",
+        lime: "sabq-specular bg-lime text-deep font-semibold hover:bg-lime-bright",
+        destructive: "sabq-specular bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-border bg-card text-foreground hover:border-outline hover:bg-surface-secondary",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-deep",
-        ghost: "hover:bg-surface-secondary hover:text-foreground",
+          "sabq-specular border border-border bg-card text-foreground hover:border-outline hover:bg-surface-secondary",
+        secondary: "sabq-specular bg-secondary text-secondary-foreground hover:bg-deep",
+        ghost: "sabq-specular hover:bg-surface-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        cream: "bg-cream text-deep hover:bg-lime hover:text-deep",
+        cream: "sabq-specular bg-cream text-deep hover:bg-lime hover:text-deep",
         "outline-light":
-          "border border-cream/30 bg-transparent text-cream hover:bg-cream hover:text-deep hover:border-cream",
+          "sabq-specular border border-cream/30 bg-transparent text-cream hover:bg-cream hover:text-deep hover:border-cream",
       },
       size: {
         default: "h-10 px-5 text-sm",

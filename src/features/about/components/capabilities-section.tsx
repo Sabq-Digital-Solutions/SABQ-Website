@@ -32,7 +32,7 @@ export function CapabilitiesSection() {
                   delay={i * 100}
                   as="article"
                   className={cn(
-                    "flex flex-col justify-between gap-4 rounded-xl border p-7 sm:p-8",
+                    "sabq-specular-card flex flex-col justify-between gap-4 rounded-xl border p-7 sm:p-8",
                     item.layout === "wide" ? "lg:col-span-7" : "lg:col-span-5",
                     isAccent
                       ? "border-sabq bg-sabq text-white"
@@ -78,7 +78,7 @@ export function CapabilitiesSection() {
                 variant="fade-up"
                 delay={i * 80}
                 as="article"
-                className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface-secondary p-7 dark:bg-card"
+                className="sabq-specular-card flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface-secondary p-7 dark:bg-card"
               >
                 <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
                   {item.code}

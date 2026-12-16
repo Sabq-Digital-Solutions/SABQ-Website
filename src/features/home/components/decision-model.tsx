@@ -15,7 +15,7 @@ export function DecisionModel() {
         </Reveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          <Reveal variant="slide-start" delay={100} as="article" className="flex flex-col justify-between gap-8 rounded-xl border border-border bg-surface-secondary p-8 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-card dark:bg-card lg:col-span-5">
+          <Reveal variant="slide-start" delay={100} as="article" className="sabq-specular-card flex flex-col justify-between gap-8 rounded-xl border border-border bg-surface-secondary p-8 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-card dark:bg-card lg:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-md bg-mist px-2.5 py-1 text-xs font-medium text-deep dark:bg-surface-elevated dark:text-lime">
@@ -53,7 +53,7 @@ export function DecisionModel() {
             </div>
           </Reveal>
 
-          <Reveal variant="slide-end" delay={200} as="article" className="bg-sabq-decision flex flex-col justify-between gap-8 rounded-xl border border-forest/50 p-8 text-cream shadow-soft transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 dark:border-border lg:col-span-7">
+          <Reveal variant="slide-end" delay={200} as="article" className="sabq-specular-card bg-sabq-decision flex flex-col justify-between gap-8 rounded-xl border border-forest/50 p-8 text-cream shadow-soft transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 dark:border-border lg:col-span-7">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-md border border-sage/30 bg-deep/70 px-2.5 py-1 text-xs font-medium text-sage">

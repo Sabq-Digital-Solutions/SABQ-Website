@@ -29,7 +29,7 @@ export function WorkGalleryAndProcess() {
 
           <div className="space-y-8">
             {/* Featured LMS */}
-            <Reveal variant="fade-up" as="article" className="grid items-center overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-12">
+            <Reveal variant="fade-up" as="article" className="sabq-specular-card grid items-center overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-12">
               <div className="space-y-4 p-8 lg:col-span-5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">منصات تعليمية · نموذج</span>
@@ -49,7 +49,7 @@ export function WorkGalleryAndProcess() {
 
             {/* Clinics + Business Ops */}
             <div className="grid gap-8 lg:grid-cols-12">
-              <Reveal variant="fade-up" delay={80} as="article" className="flex flex-col overflow-hidden rounded-xl border border-forest bg-deep text-cream dark:border-border dark:bg-card lg:col-span-7">
+              <Reveal variant="fade-up" delay={80} as="article" className="sabq-specular-card flex flex-col overflow-hidden rounded-xl border border-forest bg-deep text-cream dark:border-border dark:bg-card lg:col-span-7">
                 <div className="group relative aspect-video w-full overflow-hidden">
                   <Image src={clinicManagementImg} alt="نظام إدارة العيادات والمرضى" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
                 </div>
@@ -69,7 +69,7 @@ export function WorkGalleryAndProcess() {
                 </div>
               </Reveal>
 
-              <Reveal variant="fade-up" delay={160} as="article" className="flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
+              <Reveal variant="fade-up" delay={160} as="article" className="sabq-specular-card flex flex-col overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
                 <div className="group relative aspect-4/3 w-full overflow-hidden">
                   <Image src={businessPlatformsImg} alt="لوحة إدارة العمليات والعملاء" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
                 </div>
@@ -88,7 +88,7 @@ export function WorkGalleryAndProcess() {
             </div>
 
             {/* Custom Software */}
-            <Reveal variant="fade-up" as="article" className="grid items-center overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-12">
+            <Reveal variant="fade-up" as="article" className="sabq-specular-card grid items-center overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-12">
               <div className="space-y-4 p-8 lg:col-span-5">
                 <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">تطوير مخصص · نموذج</p>
                 <h3 className="type-headline-sm text-foreground">نظام تشغيلي مبني حسب الطلب</h3>

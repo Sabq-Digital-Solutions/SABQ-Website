@@ -60,7 +60,7 @@ export function HowWeWorkJourney() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveIndex(i)}
                     className={cn(
-                      "flex h-19 w-full cursor-pointer flex-col items-center justify-center rounded-[10px] border px-3 text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                      "sabq-specular flex h-19 w-full cursor-pointer flex-col items-center justify-center rounded-[10px] border px-3 text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                       selected
                         ? "border-lime bg-lime text-deep shadow-card"
                         : "border-sage/30 bg-deep text-cream hover:border-lime/60 hover:shadow-card",

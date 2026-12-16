@@ -82,7 +82,7 @@ export function FaqHub() {
           <Reveal variant="fade-up" delay={120} className="mx-auto max-w-2xl rounded-2xl border border-lime/25 bg-charcoal/80 p-5 text-start shadow-card">
             <label htmlFor="faq-search" className="mb-2 block text-xs font-medium text-cream/80">ابحث في الأسئلة الشائعة</label>
             <div className="relative">
-              <Search className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-sage" aria-hidden />
+              <Search className="pointer-events-none absolute inset-s-4 top-1/2 size-4 -translate-y-1/2 text-sage" aria-hidden />
               <input
                 id="faq-search"
                 type="search"
@@ -117,7 +117,7 @@ export function FaqHub() {
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium transition-colors",
+                      "sabq-specular flex w-full cursor-pointer items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium transition-colors",
                       active ? "bg-deep text-cream dark:bg-primary dark:text-primary-foreground" : "text-foreground hover:bg-surface-secondary",
                     )}
                   >
@@ -139,7 +139,7 @@ export function FaqHub() {
                 const isOpen = openQuestion === item.q;
                 return (
                   <Reveal key={item.q} variant="fade-up" delay={Math.min(i * 40, 320)}>
-                    <div className="rounded-xl border border-border bg-card">
+                    <div className="sabq-specular-card rounded-xl border border-border bg-card">
                       <button
                         type="button"
                         onClick={() => setOpenQuestion(isOpen ? null : item.q)}

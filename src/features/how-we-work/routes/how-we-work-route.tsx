@@ -52,7 +52,7 @@ export function HowWeWorkRoute() {
                   <ArrowLeft className="size-4" aria-hidden />
                 </Link>
               </Button>
-              <a href="#journey-stages" className="inline-flex items-center justify-center rounded-[10px] border border-cream/25 bg-charcoal/40 px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:border-lime/60">
+              <a href="#journey-stages" className="sabq-specular inline-flex items-center justify-center rounded-[10px] border border-cream/25 bg-charcoal/40 px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:border-lime/60">
                 استكشف المراحل السبع
               </a>
             </div>
@@ -60,13 +60,15 @@ export function HowWeWorkRoute() {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {heroStages.map((stage, i) => (
-              <Reveal key={stage.num} variant="fade-up" delay={i * 60}>
+              <Reveal key={stage.num} variant="fade-up" delay={i * 60} className="h-full">
                 <a
                   href={`#stage-${i + 1}`}
-                  className="block rounded-xl border border-cream/15 bg-charcoal/70 p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50"
+                  className="sabq-specular-card flex h-full min-h-24 flex-col justify-between gap-2.5 rounded-xl border border-cream/15 bg-charcoal/70 p-4 text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50"
                 >
-                  <span className="block text-xs font-medium text-lime">{stage.num}</span>
-                  <span className="mt-1.5 block text-sm font-medium leading-5.5 text-cream">{stage.label}</span>
+                  <span className="inline-grid size-6 place-items-center rounded-full bg-lime/15 text-xs font-bold text-lime">
+                    {stage.num}
+                  </span>
+                  <span className="block text-sm font-medium leading-5.5 text-cream">{stage.label}</span>
                 </a>
               </Reveal>
             ))}
@@ -99,7 +101,7 @@ export function HowWeWorkRoute() {
 
           <Reveal variant="fade-scale" delay={120} className="lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-border bg-background shadow-card dark:bg-card">
-              <div className="group relative aspect-16/10 w-full overflow-hidden">
+              <div className="sabq-specular-card group relative aspect-16/10 w-full overflow-hidden">
                 <Image src={aboutPhilosophyImg} alt="فهم العمل قبل البرمجة" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 p-5">
@@ -230,7 +232,7 @@ export function HowWeWorkRoute() {
             {/* Stage 4 */}
             <Reveal variant="fade-up" as="article" className="grid scroll-mt-24 items-center gap-8 lg:grid-cols-12" id="stage-4">
               <div className="overflow-hidden rounded-xl border border-border bg-card lg:col-span-5">
-                <div className="group relative aspect-video w-full overflow-hidden">
+                <div className="sabq-specular-card group relative aspect-video w-full overflow-hidden">
                   <Image src={educationSystemsImg} alt="معاينة أسبوعية على بيئة الاختبار" fill placeholder="blur" quality={75} sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
                 </div>
                 <div className="flex items-center justify-between p-4 text-xs">
