@@ -165,7 +165,7 @@ export function FaqHub() {
           className="pointer-events-none object-cover opacity-3"
         />
         <div className="container-sabq relative space-y-6 py-10 text-center md:py-12">
-          <Reveal variant="fade-up" className="mx-auto max-w-2xl space-y-4">
+          <Reveal immediate variant="fade-up" className="mx-auto max-w-2xl space-y-4">
             <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-xs font-medium text-cream/85">
               مركز المعرفة · الأسئلة الشائعة
             </span>
@@ -178,6 +178,7 @@ export function FaqHub() {
           </Reveal>
 
           <Reveal
+            immediate
             variant="fade-up"
             delay={120}
             className="mx-auto max-w-2xl rounded-2xl border border-lime/25 bg-charcoal/80 p-5 text-start shadow-card"

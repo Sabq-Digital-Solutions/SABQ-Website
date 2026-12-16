@@ -67,8 +67,13 @@ export const metadata: Metadata = {
     description: "حلول برمجية مخصصة وأنظمة رقمية للشركات في مصر والخليج.",
     images: openGraphImages,
   },
+  manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/favicon.png",
+    icon: [
+      { url: "/favicon.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/favicon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -82,10 +87,19 @@ const organizationSchema = {
       "@id": `${siteUrl}/#organization`,
       name: "سَبْق | SABQ",
       url: siteUrl,
+      description:
+        "شركة حلول رقمية وتطوير برمجيات مخصصة ومتاجر إلكترونية للصيدليات في مصر ودول مجلس التعاون الخليجي.",
       logo: `${siteUrl}/images/og-sabq.png`,
       email: contactMeta.email,
       telephone: contactMeta.phone,
       areaServed: ["EG", "SA", "AE", "KW", "QA", "BH", "OM"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: contactMeta.phone,
+        email: contactMeta.email,
+        contactType: "sales",
+        availableLanguage: ["Arabic", "English"],
+      },
       sameAs: ["https://www.linkedin.com/company/sabq"],
     },
     {

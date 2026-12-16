@@ -37,7 +37,7 @@ export function HowWeWorkRoute() {
         <Image src={calligraphyPattern} alt="" fill quality={50} sizes="100vw" className="pointer-events-none object-cover opacity-3" />
 
         <div className="container-sabq relative space-y-8 py-10 md:py-12">
-          <Reveal variant="fade-up" className="max-w-3xl space-y-4">
+          <Reveal immediate variant="fade-up" className="max-w-3xl space-y-4">
             <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-xs font-medium text-cream/85">
               كيف نعمل · ٧ مراحل واضحة
             </span>
@@ -60,7 +60,7 @@ export function HowWeWorkRoute() {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {heroStages.map((stage, i) => (
-              <Reveal key={stage.num} variant="fade-up" delay={i * 60} className="h-full">
+              <Reveal immediate key={stage.num} variant="fade-up" delay={i * 60} className="h-full">
                 <a
                   href={`#stage-${i + 1}`}
                   className="sabq-specular-card flex h-full min-h-22 flex-col justify-between gap-2 rounded-xl border border-cream/15 bg-charcoal/70 p-3.5 text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50"

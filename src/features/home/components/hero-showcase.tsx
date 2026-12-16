@@ -46,7 +46,7 @@ export function HeroShowcase() {
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col justify-center gap-6 lg:col-span-5">
             <div className="space-y-6">
-              <Reveal variant="fade-up">
+              <Reveal immediate variant="fade-up">
                 <h1
                   key={`title-${current.id}`}
                   className="type-display-xl animate-sabq-panel whitespace-pre-line text-cream lg:min-h-52 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18"
@@ -57,7 +57,7 @@ export function HeroShowcase() {
                 </h1>
               </Reveal>
 
-              <Reveal variant="fade-up" delay={120}>
+              <Reveal immediate variant="fade-up" delay={120}>
                 <div className="flex items-center gap-3">
                   <span className="h-px flex-1 border-b border-dashed border-cream/25" aria-hidden />
                   <Link
@@ -72,7 +72,7 @@ export function HeroShowcase() {
                 </div>
               </Reveal>
 
-              <Reveal variant="fade-up" delay={180}>
+              <Reveal immediate variant="fade-up" delay={180}>
                 <div className="grid grid-cols-3 gap-2.5">
                   {heroHighlights.map((item) => (
                     <div

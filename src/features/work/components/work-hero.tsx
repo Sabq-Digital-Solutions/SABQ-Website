@@ -20,7 +20,7 @@ export function WorkHero() {
       <Image src={calligraphyPattern} alt="" fill quality={50} sizes="100vw" className="pointer-events-none object-cover opacity-3" />
 
       <div className="container-sabq relative space-y-7 py-10 md:py-12">
-        <Reveal variant="fade-up" className="mx-auto flex max-w-3xl flex-col items-center space-y-3.5 text-center">
+        <Reveal immediate variant="fade-up" className="mx-auto flex max-w-3xl flex-col items-center space-y-3.5 text-center">
           <span className="inline-flex items-center rounded-full border border-cream/20 bg-charcoal/40 px-4 py-1 text-xs font-medium tracking-[0.4px] text-cream/85">
             معرض الحلول الرقمية
           </span>
@@ -38,7 +38,7 @@ export function WorkHero() {
 
         <div className="grid gap-4 md:grid-cols-3">
           {heroCards.map((card, i) => (
-            <Reveal key={card.title} variant="fade-up" delay={i * 80}>
+            <Reveal immediate key={card.title} variant="fade-up" delay={i * 80}>
               <Link
                 href={card.href}
                 className={cn(

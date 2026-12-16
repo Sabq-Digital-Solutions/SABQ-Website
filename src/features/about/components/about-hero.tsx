@@ -13,19 +13,20 @@ export function AboutHero() {
         alt=""
         fill
         priority
+        fetchPriority="high"
         placeholder="blur"
         sizes="100vw"
         quality={75}
         className="pointer-events-none object-cover opacity-70"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/15 to-charcoal/70"
+        className="pointer-events-none absolute inset-0 bg-linear-to-l from-charcoal/90 via-charcoal/15 to-charcoal/70"
         aria-hidden
       />
 
       <div className="container-sabq relative flex flex-col justify-between gap-10 py-10 md:py-12">
         <div className="grid items-end gap-10 lg:grid-cols-12">
-          <Reveal variant="fade-up" className="lg:col-span-7">
+          <Reveal immediate variant="fade-up" className="lg:col-span-7">
             <h1 className="type-display-xl text-cream">
               لا نبدأ بالبرمجة؛
               <br />
@@ -35,18 +36,18 @@ export function AboutHero() {
             </h1>
           </Reveal>
 
-          <Reveal variant="fade-up" delay={120} className="space-y-6 lg:col-span-5">
+          <Reveal immediate variant="fade-up" delay={120} className="space-y-6 lg:col-span-5">
             <p className="max-w-xl text-lg leading-7.5 text-cream/90">
-              سَبْق شركة للحلول الرقمية وتطوير البرمجيات. نصمم ونطوّر حلولًا برمجية مخصصة وأنظمة
-              رقمية متكاملة تساعد الشركات والمشروعات على تنظيم عملياتها، وتسهيل إدارة أعمالها،
-              وتقديم تجربة أفضل لعملائها.
+              سَبْق شركة للحلول الرقمية وتطوير البرمجيات. نصمم ونطوّر حلولًا برمجية مخصصة وأنظمة رقمية
+              متكاملة تساعد الشركات والمشروعات على تنظيم عملياتها، وتسهيل إدارة أعمالها، وتقديم
+              تجربة أفضل لعملائها.
             </p>
             <span className="block h-0.5 w-10 rounded-full bg-lime" aria-hidden />
           </Reveal>
         </div>
 
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <Reveal variant="fade-up" delay={80}>
+          <Reveal immediate variant="fade-up" delay={80}>
             <span className="inline-flex items-center gap-2 rounded-full border border-cream/25 bg-charcoal/60 px-4 py-1.5 text-xs font-medium tracking-[0.4px] text-cream">
               <span className="h-2 w-2 rounded-full bg-lime" aria-hidden />
               <span>عن سَبْق · من نحن</span>

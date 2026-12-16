@@ -71,6 +71,7 @@ export function ServiceDetailView({ detail }: { detail: ServiceDetailConfig }) {
                     alt={detail.badge}
                     fill
                     priority
+                    fetchPriority="high"
                     placeholder="blur"
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     className="object-cover"

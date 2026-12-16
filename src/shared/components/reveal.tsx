@@ -31,6 +31,7 @@ type RevealProps = {
   delay?: number;
   duration?: number;
   id?: string;
+  immediate?: boolean;
 };
 
 export function Reveal({
@@ -41,10 +42,12 @@ export function Reveal({
   delay = 0,
   duration,
   id,
+  immediate = false,
 }: RevealProps) {
   const ref = useRef<ElementRef<typeof as>>(null);
 
   useEffect(() => {
+    if (immediate) return;
     const el = ref.current as HTMLElement | null;
     if (!el) return;
 
@@ -72,7 +75,7 @@ export function Reveal({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [variant]);
+  }, [variant, immediate]);
 
   const style: CSSProperties = {
     ...(delay > 0 ? { animationDelay: `${delay}ms` } : {}),
@@ -86,7 +89,7 @@ export function Reveal({
       ref={ref as any}
       id={id}
       style={style}
-      className={cn(hiddenClass[variant], className)}
+      className={cn(immediate ? undefined : hiddenClass[variant], className)}
     >
       {children}
     </Tag>
