@@ -29,7 +29,7 @@ export function PortfolioDomainCard({
         />
       </div>
 
-      <div className="relative z-10 mx-4 -mt-8 flex flex-1 flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-card">
+      <div className="relative z-10 mx-4 -mt-8 flex flex-1 flex-col justify-between rounded-xl border border-border bg-card p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-soft">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
@@ -39,10 +39,10 @@ export function PortfolioDomainCard({
           </div>
           <Link
             href={domain.href}
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-sabq transition-colors duration-150 hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-lime"
+            className="group/link inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-sabq transition-colors duration-150 hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-lime"
           >
             <span>{domain.ctaLabel}</span>
-            <ArrowLeft className="size-4" aria-hidden />
+            <ArrowLeft className="size-4 transition-transform duration-300 group-hover/link:-translate-x-1" aria-hidden />
           </Link>
         </div>
 

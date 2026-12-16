@@ -92,7 +92,7 @@ export function ServicesExplorer() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedIndex(i)}
                   className={cn(
-                    "flex cursor-pointer items-center justify-between gap-4 rounded-[10px] border p-4 text-start transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex cursor-pointer items-center justify-between gap-4 rounded-[10px] border p-4 text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
                       ? "border-sabq bg-sabq text-white shadow-card dark:border-primary dark:bg-primary dark:text-primary-foreground"
                       : "border-border bg-background text-foreground hover:border-outline dark:bg-card",
@@ -113,11 +113,12 @@ export function ServicesExplorer() {
           </div>
 
           <div
+            key={active.slug}
             id={`${baseId}-panel-${selectedIndex}`}
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-${selectedIndex}`}
             tabIndex={0}
-            className="overflow-hidden rounded-xl border border-border bg-background shadow-card dark:bg-card lg:col-span-7"
+            className="animate-sabq-panel overflow-hidden rounded-xl border border-border bg-background shadow-card dark:bg-card lg:col-span-7"
           >
             <div className="relative aspect-video w-full overflow-hidden">
               <Image

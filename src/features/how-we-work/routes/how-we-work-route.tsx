@@ -63,7 +63,7 @@ export function HowWeWorkRoute() {
               <Reveal key={stage.num} variant="fade-up" delay={i * 60}>
                 <a
                   href={`#stage-${i + 1}`}
-                  className="block rounded-xl border border-cream/15 bg-charcoal/70 p-4 transition-colors hover:border-lime/50"
+                  className="block rounded-xl border border-cream/15 bg-charcoal/70 p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50"
                 >
                   <span className="block text-xs font-medium text-lime">{stage.num}</span>
                   <span className="mt-1.5 block text-sm font-medium leading-5.5 text-cream">{stage.label}</span>

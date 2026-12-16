@@ -39,9 +39,9 @@ export function GeographicReachSection({
                     aria-pressed={isSelected}
                     onClick={() => setSelectedId(region.id)}
                     className={cn(
-                      "cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isSelected
-                        ? "border-primary bg-primary text-primary-foreground"
+                        ? "border-primary bg-primary text-primary-foreground shadow-xs"
                         : "border-border bg-card text-foreground hover:border-outline",
                     )}
                   >
@@ -52,14 +52,16 @@ export function GeographicReachSection({
             </div>
           </Reveal>
 
-          <Reveal variant="fade-scale" delay={120} className="lg:col-span-7">
+          <Reveal variant="fade-scale" delay={140} className="lg:col-span-7">
             <div className="rounded-xl border border-border bg-deep p-6 text-cream shadow-soft dark:bg-card sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div key={active.id} className="animate-sabq-panel flex flex-wrap items-center justify-between gap-2">
                 <p className="text-lg font-medium leading-7 text-cream">{active.fullName}</p>
                 <p className="text-xs font-medium tracking-[0.4px] text-lime">شبكة خدماتنا الإقليمية</p>
               </div>
               <GeographicReachMap active={active} />
-              <p className="mt-4 text-sm leading-5.5 text-cream/80">{active.summary}</p>
+              <p key={`summary-${active.id}`} className="animate-sabq-panel mt-4 text-sm leading-5.5 text-cream/80">
+                {active.summary}
+              </p>
             </div>
           </Reveal>
         </div>

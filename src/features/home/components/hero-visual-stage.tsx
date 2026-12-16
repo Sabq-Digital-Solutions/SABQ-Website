@@ -53,9 +53,12 @@ export function HeroVisualStage({
         <div className="relative flex min-h-105 flex-col justify-between gap-10 p-6 sm:min-h-135">
           {/* Top-right (start in RTL) floating white spec pill */}
           <div className="flex items-center justify-start">
-            <div className="inline-flex items-center gap-2 rounded-full border border-mist bg-surface-elevated px-4 py-2 text-sm font-medium text-deep shadow-card dark:bg-cream">
+            <div
+              key={current.id}
+              className="animate-sabq-float inline-flex items-center gap-2 rounded-full border border-mist bg-surface-elevated px-4 py-2 text-sm font-medium text-deep shadow-card dark:bg-cream"
+            >
               <Zap className="size-4 text-sabq" aria-hidden />
-              <span>{current.specBadge}</span>
+              <span className="animate-sabq-panel">{current.specBadge}</span>
             </div>
           </div>
 
@@ -67,7 +70,7 @@ export function HeroVisualStage({
                 return (
                   <div
                     key={label}
-                    className="flex min-w-0 items-center gap-1.5 rounded-full border border-cream/20 bg-charcoal/85 px-2.5 py-1.5 text-xs font-medium leading-4.5 text-cream"
+                    className="flex min-w-0 items-center gap-1.5 rounded-full border border-cream/20 bg-charcoal/85 px-2.5 py-1.5 text-xs font-medium leading-4.5 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-lime/50"
                   >
                     <Icon className="size-3.5 shrink-0 text-lime" aria-hidden />
                     <span className="truncate">{label}</span>
@@ -92,9 +95,9 @@ export function HeroVisualStage({
                 type="button"
                 onClick={() => onSelect(idx)}
                 className={cn(
-                  "group flex cursor-pointer flex-col overflow-hidden rounded-md border bg-charcoal-card text-center transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                  "group flex cursor-pointer flex-col overflow-hidden rounded-md border bg-charcoal-card text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                   selected
-                    ? "border-lime bg-charcoal text-lime"
+                    ? "border-lime bg-charcoal text-lime shadow-card"
                     : "border-cream/15 text-cream hover:border-cream/35",
                 )}
               >

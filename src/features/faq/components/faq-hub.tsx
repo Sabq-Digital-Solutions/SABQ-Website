@@ -129,7 +129,7 @@ export function FaqHub() {
             </div>
           </Reveal>
 
-          <div className="space-y-3 lg:col-span-8">
+          <div key={selectedCategory} className="animate-sabq-panel space-y-3 lg:col-span-8">
             {filtered.length === 0 ? (
               <Reveal variant="fade-in" className="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground">
                 لا توجد أسئلة مطابقة لبحثك حاليًا. جرّب كلمة أخرى أو تواصل معنا مباشرة.

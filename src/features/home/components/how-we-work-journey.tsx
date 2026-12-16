@@ -35,10 +35,12 @@ export function HowWeWorkJourney() {
         </Reveal>
 
         <div className="relative mt-12">
-          <div
-            className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-lime/40 lg:block"
-            aria-hidden
-          />
+          <Reveal variant="fade-in" duration={900}>
+            <div
+              className="animate-sabq-line pointer-events-none absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-lime/40 lg:block"
+              aria-hidden
+            />
+          </Reveal>
           <div
             role="tablist"
             aria-label="مراحل العمل في سَبْق"
@@ -48,39 +50,41 @@ export function HowWeWorkJourney() {
             {howWeWorkStages.map((stage, i) => {
               const selected = i === activeIndex;
               return (
-                <button
-                  key={stage.num}
-                  id={`${baseId}-stage-${i}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`${baseId}-stage-panel`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveIndex(i)}
-                  className={cn(
-                    "flex h-19 cursor-pointer flex-col items-center justify-center rounded-[10px] border px-3 text-center transition-colors duration-240 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
-                    selected
-                      ? "border-lime bg-lime text-deep shadow-card"
-                      : "border-sage/30 bg-deep text-cream hover:border-lime/60",
-                  )}
-                >
-                  <span className={cn("text-xs font-medium", selected ? "text-deep" : "text-lime")}>
-                    {stage.num}
-                  </span>
-                  <span className="mt-1 text-sm font-medium leading-5">{stage.label}</span>
-                </button>
+                <Reveal key={stage.num} variant="fade-scale" delay={i * 130} duration={700}>
+                  <button
+                    id={`${baseId}-stage-${i}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`${baseId}-stage-panel`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActiveIndex(i)}
+                    className={cn(
+                      "flex h-19 w-full cursor-pointer flex-col items-center justify-center rounded-[10px] border px-3 text-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                      selected
+                        ? "border-lime bg-lime text-deep shadow-card"
+                        : "border-sage/30 bg-deep text-cream hover:border-lime/60 hover:shadow-card",
+                    )}
+                  >
+                    <span className={cn("text-xs font-medium", selected ? "text-deep" : "text-lime")}>
+                      {stage.num}
+                    </span>
+                    <span className="mt-1 text-sm font-medium leading-5">{stage.label}</span>
+                  </button>
+                </Reveal>
               );
             })}
           </div>
         </div>
 
-        <Reveal variant="fade-up" delay={80}>
+        <Reveal variant="fade-up" delay={260}>
           <div
+            key={current.num}
             id={`${baseId}-stage-panel`}
             role="tabpanel"
             aria-labelledby={`${baseId}-stage-${activeIndex}`}
             tabIndex={0}
-            className="mt-8 flex flex-col justify-between gap-6 rounded-lg border border-lime/30 bg-deep p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:flex-row sm:items-center sm:p-8"
+            className="animate-sabq-panel mt-8 flex flex-col justify-between gap-6 rounded-lg border border-lime/30 bg-deep p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:flex-row sm:items-center sm:p-8"
           >
             <div className="max-w-xl">
               <p className="text-xs font-medium tracking-[0.4px] text-lime">{current.stageTag}</p>

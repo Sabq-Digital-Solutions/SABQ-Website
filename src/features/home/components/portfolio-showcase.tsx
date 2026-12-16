@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PortfolioDomainCard } from "@/features/home/components/portfolio-domain-card";
 import { PortfolioBusinessBanner } from "@/features/home/components/portfolio-business-banner";
 import { portfolioDomains } from "@/content/site";
+import { Reveal } from "@/shared/components/reveal";
 import { cn } from "@/shared/lib/utils";
 
 const filters = [
@@ -27,7 +28,7 @@ export function PortfolioShowcase() {
   return (
     <section className="bg-background py-16 md:py-24">
       <div className="container-sabq">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <Reveal variant="fade-up" className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium tracking-[0.4px] text-muted-foreground dark:text-sage">
               ٦ / مجالات الحلول
@@ -49,8 +50,8 @@ export function PortfolioShowcase() {
                   aria-pressed={active}
                   onClick={() => setFilter(f.key)}
                   className={cn(
-                    "cursor-pointer rounded-[10px] px-4 py-1.5 text-sm font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                    "cursor-pointer rounded-[10px] px-4 py-1.5 text-sm font-medium transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    active ? "bg-primary text-primary-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {f.label}
@@ -58,28 +59,35 @@ export function PortfolioShowcase() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 space-y-6">
+        <div key={filter} className="animate-sabq-panel mt-12 space-y-6">
           {regularCards.length > 0 && (
             <div className={cn("grid gap-6", regularCards.length === 2 && "lg:grid-cols-12")}>
               {regularCards.map((domain, index) => (
-                <PortfolioDomainCard
+                <Reveal
                   key={domain.id}
-                  domain={domain}
-                  className={
+                  variant="fade-up"
+                  delay={index * 150}
+                  className={cn(
                     regularCards.length === 2
                       ? index === 0
                         ? "lg:col-span-7"
                         : "lg:col-span-5"
-                      : undefined
-                  }
-                />
+                      : undefined,
+                  )}
+                >
+                  <PortfolioDomainCard domain={domain} className="h-full" />
+                </Reveal>
               ))}
             </div>
           )}
 
-          {darkBanner && <PortfolioBusinessBanner domain={darkBanner} />}
+          {darkBanner && (
+            <Reveal variant="fade-scale" delay={180}>
+              <PortfolioBusinessBanner domain={darkBanner} />
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

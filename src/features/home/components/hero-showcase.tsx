@@ -46,7 +46,10 @@ export function HeroShowcase() {
                   <span>أنظمة موثوقة. في أي وقت ومن أي مكان.</span>
                 </p>
 
-                <h1 className="type-display-xl whitespace-pre-line text-cream lg:min-h-56 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18">
+                <h1
+                  key={`title-${current.id}`}
+                  className="type-display-xl animate-sabq-panel whitespace-pre-line text-cream lg:min-h-56 lg:text-[3.25rem] lg:leading-16 xl:text-[3.75rem] xl:leading-18"
+                >
                   {current.headlineTop}
                   <br />
                   <span className="text-lime">{current.headlineHighlight}</span>
@@ -72,7 +75,7 @@ export function HeroShowcase() {
                     href={ROUTES.contact}
                     aria-label="ابدأ مشروعك الآن"
                     title="ابدأ مشروعك الآن"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cream/30 bg-deep/90 text-cream transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-deep"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cream/30 bg-deep/90 text-cream transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 hover:border-lime hover:bg-lime hover:text-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-deep"
                   >
                     <ArrowLeft className="size-4" aria-hidden />
                   </Link>
@@ -89,7 +92,9 @@ export function HeroShowcase() {
                   </span>
                   <span className="eyebrow text-sage">ليه تختار سَبْق ؟</span>
                 </div>
-                <p className="text-sm leading-5.5 text-cream/85">{current.whyBody}</p>
+                <p key={`why-${current.id}`} className="animate-sabq-panel text-sm leading-5.5 text-cream/85">
+                  {current.whyBody}
+                </p>
               </div>
 
               <div className="flex items-center justify-between">

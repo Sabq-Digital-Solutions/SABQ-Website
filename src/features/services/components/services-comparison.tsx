@@ -50,8 +50,8 @@ export function ServicesComparison() {
             {howWeWorkStages.map((stage, idx) => {
               const isLast = idx === howWeWorkStages.length - 1;
               return (
-                <Reveal key={stage.num} variant="fade-up" delay={idx * 50}>
-                  <div className={cn("flex flex-col gap-1 rounded-[10px] border p-4", isLast ? "border-lime bg-lime text-deep" : "border-border bg-card text-foreground")}>
+                <Reveal key={stage.num} variant="fade-scale" delay={idx * 130} duration={700}>
+                  <div className={cn("flex flex-col gap-1 rounded-[10px] border p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-card", isLast ? "border-lime bg-lime text-deep" : "border-border bg-card text-foreground")}>
                     <span className={cn("text-xs font-medium tracking-[0.4px]", isLast ? "text-deep/80" : "text-muted-foreground dark:text-sage")}>{stage.num}</span>
                     <span className="text-lg font-medium leading-7">{stage.label}</span>
                   </div>

@@ -75,7 +75,7 @@ export function ServicesHero() {
                   <Link
                     key={card.slug}
                     href={`/services/${card.slug}`}
-                    className="group flex min-h-37 flex-col justify-between rounded-2xl border border-cream/15 bg-charcoal/75 p-6 shadow-card transition-colors duration-150 hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                    className="group flex min-h-37 flex-col justify-between rounded-2xl border border-cream/15 bg-charcoal/75 p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium tracking-[0.4px] text-lime">{card.tag}</span>
@@ -97,7 +97,7 @@ export function ServicesHero() {
                     key={card.slug}
                     href={`/services/${card.slug}`}
                     className={cn(
-                      "group flex min-h-37 flex-col justify-between rounded-2xl border p-6 shadow-card transition-colors duration-150 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
+                      "group flex min-h-37 flex-col justify-between rounded-2xl border p-6 shadow-card transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-lime/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime",
                       card.highlight
                         ? "border-lime/30 bg-deep/90"
                         : "border-cream/15 bg-charcoal/75",

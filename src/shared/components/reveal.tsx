@@ -1,20 +1,24 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode, type CSSProperties, type ElementRef } from "react";
+import { useEffect, useRef, type CSSProperties, type ElementRef, type ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
 
-type RevealVariant = "fade-up" | "fade-in" | "fade-scale";
+export type RevealVariant = "fade-up" | "fade-in" | "fade-scale" | "slide-start" | "slide-end";
 
 const hiddenClass: Record<RevealVariant, string> = {
-  "fade-up":    "reveal-hidden",
-  "fade-in":    "reveal-fade-hidden",
+  "fade-up": "reveal-hidden",
+  "fade-in": "reveal-fade-hidden",
   "fade-scale": "reveal-scale-hidden",
+  "slide-start": "reveal-start-hidden",
+  "slide-end": "reveal-end-hidden",
 };
 
 const visibleClass: Record<RevealVariant, string> = {
-  "fade-up":    "reveal-visible",
-  "fade-in":    "reveal-fade-visible",
+  "fade-up": "reveal-visible",
+  "fade-in": "reveal-fade-visible",
   "fade-scale": "reveal-scale-visible",
+  "slide-start": "reveal-start-visible",
+  "slide-end": "reveal-end-visible",
 };
 
 type Tag = "div" | "li" | "section" | "article" | "header" | "p" | "span";
@@ -25,32 +29,55 @@ type RevealProps = {
   as?: Tag;
   variant?: RevealVariant;
   delay?: number;
+  duration?: number;
   id?: string;
 };
 
-export function Reveal({ children, className, as = "div", variant = "fade-up", delay = 0, id }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  as = "div",
+  variant = "fade-up",
+  delay = 0,
+  duration,
+  id,
+}: RevealProps) {
   const ref = useRef<ElementRef<typeof as>>(null);
 
   useEffect(() => {
     const el = ref.current as HTMLElement | null;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const show = () => {
+      el.classList.remove(hiddenClass[variant] ?? "");
+      el.classList.add(visibleClass[variant] ?? "");
+    };
+
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      show();
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          el.classList.remove(hiddenClass[variant] ?? "");
-          el.classList.add(visibleClass[variant] ?? "");
+          show();
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, [variant]);
 
-  const style: CSSProperties = delay > 0 ? { animationDelay: `${delay}ms` } : {};
+  const style: CSSProperties = {
+    ...(delay > 0 ? { animationDelay: `${delay}ms` } : {}),
+    ...(duration ? { animationDuration: `${duration}ms` } : {}),
+  };
   const Tag = as;
 
   return (

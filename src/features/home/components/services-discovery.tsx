@@ -68,7 +68,7 @@ export function ServicesDiscovery() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedIndex(i)}
                   className={cn(
-                    "flex min-h-15.5 cursor-pointer items-center justify-between gap-4 rounded-[10px] border px-5 py-3.5 text-start transition-colors duration-240 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex min-h-15.5 cursor-pointer items-center justify-between gap-4 rounded-[10px] border px-5 py-3.5 text-start transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isSelected
                       ? "border-deep bg-deep text-white shadow-card dark:border-primary dark:bg-primary dark:text-primary-foreground"
                       : "border-border bg-card text-foreground hover:border-outline",
@@ -99,11 +99,12 @@ export function ServicesDiscovery() {
 
           <div className="lg:col-span-7">
             <div
+              key={activeService.slug}
               id={`${baseId}-panel-${selectedIndex}`}
               role="tabpanel"
               aria-labelledby={`${baseId}-tab-${selectedIndex}`}
               tabIndex={0}
-              className="bg-sabq-stage flex h-full flex-col justify-between gap-6 rounded-lg border border-forest/40 p-7 text-cream shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:p-8"
+              className="bg-sabq-stage animate-sabq-panel flex h-full flex-col justify-between gap-6 rounded-lg border border-forest/40 p-7 text-cream shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime sm:p-8"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-sage/20 pb-4">

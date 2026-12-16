@@ -50,7 +50,7 @@ export function WorkFeaturedShowcase() {
           </Reveal>
 
           <Reveal variant="fade-scale" delay={120} className="space-y-4 rounded-xl border border-border bg-background p-4 dark:bg-card lg:col-span-7">
-            <div className="group relative aspect-video w-full overflow-hidden rounded-[10px] border border-border">
+            <div key={activeIndex} className="animate-sabq-panel group relative aspect-video w-full overflow-hidden rounded-[10px] border border-border">
               <Image
                 src={workFeaturedDashboardImg}
                 alt="نموذج لوحة تحكم منصة إدارة الأعمال والمحتوى"

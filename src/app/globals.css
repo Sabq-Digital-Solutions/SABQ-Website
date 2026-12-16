@@ -118,10 +118,10 @@
 
   /* Motion Tokens */
   --ease-sabq: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-micro: 150ms;
-  --duration-tab: 240ms;
-  --duration-accordion: 280ms;
-  --duration-reveal: 500ms;
+  --duration-micro: 180ms;
+  --duration-tab: 280ms;
+  --duration-accordion: 320ms;
+  --duration-reveal: 700ms;
 
   /* Light Mode Defaults */
   --primary: #1b3f40;
@@ -446,7 +446,7 @@
   padding-inline: 24px;
 }
 
-/* ─── Scroll-reveal animation keyframes ─── */
+/* ─── Scroll-reveal & Tailwind animation keyframes ─── */
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -466,12 +466,91 @@
 @keyframes fade-in-scale {
   from {
     opacity: 0;
-    transform: scale(0.97);
+    transform: scale(0.96) translateY(14px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateY(0);
   }
+}
+
+@keyframes slide-in-start {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-end {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sabq-panel-switch {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sabq-hero-rise {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sabq-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sabq-line-expand {
+  from {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@utility animate-sabq-panel {
+  animation: sabq-panel-switch 420ms var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
+@utility animate-sabq-hero-rise {
+  animation: sabq-hero-rise 700ms var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
+@utility animate-sabq-float {
+  animation: sabq-float 5.5s ease-in-out infinite;
+}
+
+@utility animate-sabq-line {
+  transform-origin: right center;
+  animation: sabq-line-expand 900ms var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
 }
 
 /* Base hidden state — applied before element enters viewport */
@@ -482,7 +561,7 @@
 
 /* Triggered by IntersectionObserver — overrides reveal-hidden */
 @utility reveal-visible {
-  animation: fade-up var(--duration-reveal, 500ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+  animation: fade-up var(--duration-reveal, 700ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
 }
 
 @utility reveal-fade-hidden {
@@ -490,16 +569,34 @@
 }
 
 @utility reveal-fade-visible {
-  animation: fade-in var(--duration-reveal, 500ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+  animation: fade-in var(--duration-reveal, 700ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
 }
 
 @utility reveal-scale-hidden {
   opacity: 0;
-  transform: scale(0.97);
+  transform: scale(0.96) translateY(14px);
 }
 
 @utility reveal-scale-visible {
-  animation: fade-in-scale var(--duration-reveal, 500ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+  animation: fade-in-scale var(--duration-reveal, 700ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
+@utility reveal-start-hidden {
+  opacity: 0;
+  transform: translateX(28px);
+}
+
+@utility reveal-start-visible {
+  animation: slide-in-start var(--duration-reveal, 700ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
+}
+
+@utility reveal-end-hidden {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+
+@utility reveal-end-visible {
+  animation: slide-in-end var(--duration-reveal, 700ms) var(--ease-sabq, cubic-bezier(0.22,1,0.36,1)) both;
 }
 
 @layer base {
