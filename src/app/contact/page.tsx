@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowUp, CheckCircle2, Mail, Phone, Share2 } from "lucide-react";
+import { ArrowDown, ArrowUp, CheckCircle2, Mail, MessageCircle, Phone, Share2 } from "lucide-react";
 import calligraphyPattern from "@/assets/hero-calligraphy-figma.png";
 import { ContactForm } from "@/app/contact/ContactForm";
 import { ContactFaq } from "@/features/contact/components/contact-faq";
@@ -159,12 +159,27 @@ export default function ContactPage() {
                   className="flex items-center justify-between rounded-lg border border-border bg-background p-4 transition-colors hover:border-outline dark:bg-surface-elevated"
                 >
                   <div>
-                    <p className="text-sm font-medium text-foreground">الهاتف / واتساب الأعمال</p>
+                    <p className="text-sm font-medium text-foreground">رقم التواصل</p>
                     <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">
                       {contactMeta.phone}
                     </p>
                   </div>
                   <Phone className="size-4 text-forest dark:text-lime" aria-hidden />
+                </a>
+
+                <a
+                  href={`https://wa.me/${contactMeta.whatsapp.replace(/[^\d]/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-lg border border-border bg-background p-4 transition-colors hover:border-outline dark:bg-surface-elevated"
+                >
+                  <div>
+                    <p className="text-sm font-medium text-foreground">واتساب الأعمال</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">
+                      {contactMeta.whatsapp}
+                    </p>
+                  </div>
+                  <MessageCircle className="size-4 text-forest dark:text-lime" aria-hidden />
                 </a>
 
                 <div className="flex items-center justify-between rounded-lg border border-border bg-background p-4 dark:bg-surface-elevated">

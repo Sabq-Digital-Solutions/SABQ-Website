@@ -5,7 +5,7 @@ import { ROUTES } from "@/routes";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-forest bg-deep text-cream dark:border-border dark:bg-charcoal">
+    <footer className="border-t border-forest bg-deep text-cream dark:border-border dark:bg-background">
       <div className="container-sabq py-12 md:py-14">
         <div className="grid gap-10 border-b border-forest/60 pb-10 md:grid-cols-12">
           <div className="md:col-span-4">
@@ -17,7 +17,7 @@ export function SiteFooter() {
               <Logo tone="cream" className="h-11 w-auto" />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/80">
-              برمجة بتسبق السوق بخطوة — حلول رقمية، أنظمة مخصصة، ومنتجات برمجية جاهزة للأعمال.
+              برمجة بتسبق السوق بخطوة — حلول رقمية، أنظمة مخصصة، ومتاجر إلكترونية متكاملة للأعمال.
             </p>
           </div>
 
@@ -72,6 +72,17 @@ export function SiteFooter() {
                   className="inline-block transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
                 >
                   {contactMeta.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`https://wa.me/${contactMeta.whatsapp.replace(/[^\d]/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className="inline-block transition-colors hover:text-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+                >
+                  WhatsApp: {contactMeta.whatsapp}
                 </a>
               </li>
               <li className="pt-1 text-sm text-cream/80">{contactMeta.coverage}</li>

@@ -19,18 +19,47 @@ export function ContactForm() {
   const [selectedService, setSelectedService] = useState(serviceOptions[0] ?? "");
   const [sending, setSending] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    const formData = new FormData(form);
     setSending(true);
 
-    window.setTimeout(() => {
-      setSending(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: String(formData.get("service") ?? ""),
+          name: String(formData.get("name") ?? ""),
+          company: String(formData.get("company") ?? ""),
+          email: String(formData.get("email") ?? ""),
+          phone: String(formData.get("phone") ?? ""),
+          budget: String(formData.get("budget") ?? "undecided"),
+          message: String(formData.get("message") ?? ""),
+        }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !result.ok) {
+        toast.error("تعذر إرسال الطلب", {
+          description: result.error ?? "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.",
+        });
+        return;
+      }
+
       form.reset();
       toast.success("شكرًا لتواصلك مع سَبْق", {
-        description: "تم استلام تفاصيل مشروعك وسنتواصل معك في أقرب وقت.",
+        description: "تم إرسال تفاصيل مشروعك بنجاح وسنتواصل معك في أقرب وقت.",
       });
-    }, 700);
+    } catch {
+      toast.error("تعذر الاتصال بالخادم", {
+        description: "يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.",
+      });
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -110,7 +139,7 @@ export function ContactForm() {
               autoComplete="tel"
               required
               className={fieldClass}
-              placeholder="+20 100 000 0000"
+              placeholder="+201024266801"
               dir="ltr"
             />
           </label>

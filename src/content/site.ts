@@ -390,7 +390,7 @@ export const geographicRegions: RegionInfo[] = [
     id: "egypt",
     name: "مصر",
     fullName: "جمهورية مصر العربية",
-    badge: "مصر · المقر الرئيسي",
+    badge: "مصر · السوق الرئيسي",
     timezone: "مصر · دعم عربي كامل",
     focus: "الأنظمة المخصصة • التعليم • العيادات",
     summary:
@@ -481,8 +481,9 @@ export const footerServiceLinks = [
 ];
 
 export const contactMeta = {
-  email: "hello@sabq.dev",
-  phone: "+20 100 000 0000",
+  email: "sabq.digital@gmail.com",
+  phone: "+201024266801",
+  whatsapp: "+201226642557",
   coverage: "مصر • دول مجلس التعاون الخليجي",
 };
 
